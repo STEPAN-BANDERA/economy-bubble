@@ -1,0 +1,193 @@
+# How the Build maker works
+
+*Part of the [project docs](README.md); the [main README](../README.md) covers building, running and maintaining the project.*
+
+The tab has three views. **Plan a build** (the default) plans builds on demand from at least two hard limits, in the
+browser. **Our ideas** shows the builds the same generator composed in advance for every skill and ascendancy;
+poe.ninja only reviews them afterwards. **What people play** narrows poe.ninja's real archetypes down by your
+answers. The generator is the point of the tab: like the crafting planner, it has every piece and the rules for
+combining them, and it hunts for combinations few people play that should work.
+
+## The build planner ("Plan a build")
+
+Precomputing every skill x ascendancy and sorting the list doesn't scale to more choices (weights, playstyles,
+weapons), so the planner works like the Crafting tab: it plans what was asked for, when it is asked.
+
+**Hard limits.** Class, ascendancy, damage type, weapon, weapon type (one-handed, staff or bow, with a shield) and
+playstyle (hits of your own, damage over time, totems, traps and mines, minions). At least two must be chosen.
+A class is a loose limit (it leaves three ascendancies) and counts once; an ascendancy narrows 21 to one and names
+its class, so it counts as two and is enough on its own (every skill for that ascendancy, about 355 quick plans).
+A weapon and its weapon type count once. They pick the ascendancies and the *skill variants*
+(`skillVariants` in `public/buildsearch.js`): a skill, the weapons it may use, supports it must start with and
+supports it may not take. A totem limit plans totem skills as they are, and every other spell or attack with each
+support that makes it a totem (Fireball with Spell Totem, an attack with Ballista Totem); those supports can't be
+swapped out later. "Hits" and "damage over time" forbid the totem, trap and mine supports, so the plan stays what was
+asked. A damage type limit holds when at least a quarter of the finished build's damage is that type (the floor the
+"What people play" view uses). A skill that lists no damage types deals physical damage, as the engine counts it.
+Witch + fire leaves 77 variants x 3 ascendancies; Templar + totem 600 x 3.
+
+**Tags** (`public/buildtags.js`). Every support, ascendancy notable, keystone, unique, aura, curse, flask, jewel
+modifier, cluster notable, tree node and mastery option is tagged from its own effects as our vocabulary read them:
+damage types, how it hits (attack, spell, area, projectile, damage over time, ailments), playstyle (minion, totem,
+trap, mine, brand), weapons; a line with none of these is generic. Whether a piece fits a build is the engine's own
+rule (`effectCanMatter`: a defence of your own, a rule, a conversion, or an effect that reaches the skill whatever
+its condition), so a piece the tags skip is one whose every effect would add nothing, and skipping never changes a
+plan (`npm run test:builds` checks this on every unique against a Fireball build). For a Witch's Fireball the tags
+skip 68 of 225 supports, 93 of 196 jewel modifiers and 556 of 2,080 tree nodes; uniques nearly all carry a generic
+line, so few are skipped. Path of Building marks its mods the same way (bit masks for how damage is dealt and for
+keywords), which is where the idea was checked; nothing is read from it.
+
+**Wide search** ignores the tags: skills that could reach the damage type only through conversion, and hits built on
+an ailment (ignite for fire, bleeding for physical attacks, poison for physical or chaos) for a damage-over-time limit,
+are planned too; each ascendancy's build gets its uniques shortlisted again from all of them (not from those that
+reach the bare skill), and the tree measures every node. Witch + fire: 355 variants instead of 77. It is several times
+slower and rarely changes the winner; it is there to find the exceptions.
+
+**Include these items** (2026-11-25) names uniques every planned build must wear, typed in with the mechanics'
+uniques suggested as you type, and counts as one limit. They are worn from each weapon plan's start
+(`withRequiredUniques` in `public/buildgen.js`), and a weapon plan they can't be worn with is skipped, so Cyclone with
+Starforge plans only two-handed swords. The agents, the gear rounds and the check that a rare beats a unique never
+take them out, as with the unique that grants the skill, and a finished build without one is dropped (`keepsLimits`).
+Items that can't be worn together (two body armours) leave no build.
+
+**Time estimate**: beside the workers, the planner estimates how long a search takes from the quick plans, the 12
+full plans and the worker count. It uses a quick plan at 0.31 s (wide 0.37 s) and a full plan at 60 s (wide 106 s),
+measured on one desktop thread, and up to three times that for a slower device. More workers than 12 speed up only
+the quick pass.
+
+**Stages** (`public/buildstages.js`): single target (the offence index), area (the clear index), rarity (increased
+rarity and quantity of items found, which the vocabulary now reads: the plain "of Items found" lines only), EHP (the
+defence index; the card also shows the largest hit the standing pool takes and recovery a second) and speed
+(movement speed, flasks at their uptime). The total is each stage's value raised to its weight, times the attribute
+factor. The default weights (single target 0.5, area 0.15, EHP 0.5, rarity and speed 0) are the power score's own, and
+with them the total *is* the power score, bit for bit (tested), so the planner composes exactly as the generator does
+and calibration measures the same thing. Prices never enter a stage; the value plan divides the total by the price
+penalty as it divides the power score.
+
+**Quick pass, then full plans.** Every variant x ascendancy is composed without a passive tree (about 20 ms each)
+and scored by the weights. The best 12 (at most three per skill) get the full plan: the class tree, the agents'
+rounds, the tree planned again for what the agents settled on, the agents once more, and the value plan beside it
+when the page has poe.ninja's prices. Up to six Web Workers (`public/build-worker.js`) share the work; cards appear
+as they finish. Witch + fire takes about 3 s, Templar + totem about 5 s on a desktop; one thread in Node takes 5.5 s
+and 12 s for the quick passes.
+
+**The agents.** After the plan is composed, each stage with a weight takes a turn, in the order above, and proposes
+the one change (remove, swap or add a support, ascendancy notable, unique, aura or curse, flask; `moveCandidates`
+in `public/buildgen.js`, under the composer's own slot, hand, reservation and curse rules, with locked supports
+never moved) that helps its own stage most. A change goes through only when the total rises by at least 0.5% and
+every earlier stage keeps at least 1 - tolerance of the value it had when the rounds began (5% by default, our
+estimate of a trade players accept). A later stage therefore consults the earlier ones before it trades their value
+for its own; that is how the plan settles its ratio of attack to defence. The rounds stop when one changes nothing,
+or after six. The card lists every accepted swap and what it did to each stage, e.g. "Single target: Xoph's Blood for
+Rathpith Globe (single target +12%, ehp -8%)". The composer only adds pieces worth 1.5% each; the agents also swap
+and take smaller steps, so they mostly add flasks the composer passed over and trade a unique or a support. With the
+default weights the agents still change the plan, so a planner card can differ from the same pairing in "Our ideas".
+
+**Gear rounds** (`improveGear` in `public/buildrevisit.js`). The agents swap uniques only from the skill's shortlist and
+never solve the rare gear again, so once the set is formed a unique it now makes worth it, or a rare that now beats a
+unique, goes unseen. After the agents, every gear slot and the jewel sockets are revisited the way the revisit panel
+does it: each unique that fits the slot, whatever it costs (the power plan is price-blind), is ranked with the
+displaced rare's resistances and attributes kept, and the best one, when it already beats the build, is scored again
+with the other rares solved around it; for a slot holding a unique, a rare at the build's gear level is tried too.
+The best change of a slot is taken when the total rises by at least 0.5%, the card's limits still hold and every
+weighted stage keeps 1 - tolerance of its value (the agents' rules). The rounds stop when one changes nothing, or
+after three; when they changed something the agents get one more turn. The card lists each change ("boots:
+Rainbowstride for rare boots (total +3.6%, round 1)"). On four test plans in one Node thread (2026-11-23) they raised
+the total 11% to 21% (Fireball Elementalist 238 to 280, Lightning Arrow Deadeye 79 to 95, Raise Spectre Necromancer 70
+to 83, Cyclone Slayer 53 to 61) and took 1.3 to 1.7 times as long (Fireball 17 s to 23 s). `fullPlan(..., { gearRounds:
+0 })` turns them off. "Our ideas" doesn't run them.
+
+**Path of Building is a consultant**, like poe.ninja: it checks our work afterwards and is never an input.
+`scripts/check_against_pob.py` (`npm run check:pob`, about 6 s) downloads PoB's `ModCache.lua` (its ~23,000 game stat
+lines already read into mods; [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding),
+MIT) into `.cache/pob/` once a week, runs every line through our vocabulary and reports where we differ: conditions
+PoB reads and we don't (these overrate a piece), disagreements of kind, value or damage type on the mods we compare,
+the groups of lines PoB reads and we leave unread, and lines we read and it doesn't. A disagreement is a question:
+fix a real misreading in our own words and add the line to `scripts/test_mechanics.py`. First run (2026-11-12):
+PoB reads 19,105 of 23,201 lines and we read 15,921; on the 3,599 we compare value for value, 3,487 agree. Its
+first real catch was "Burning Damage", which we read as ignite only; what it found next and what the vocabulary was
+taught is under "The generator" below (after it: we read 16,170, and 3,578 of 3,650 compared agree). Running PoB's
+own calculator headless on our finished builds, to compare DPS and EHP, is the next step for the consultant; it needs
+Lua 5.1 or LuaJIT.
+
+## Where the game data comes from
+
+Public sources only, so anyone with this repository can rebuild it (`npm run builds:build`), gathered by
+`scripts/build_sources.py`. The rare-gear affixes come from the Crafting tab's data (Craft of Exile's public files,
+`npm run craft:build`), which every clone can rebuild too:
+
+| What | Source | How it's read |
+|---|---|---|
+| Keystones, notables, ascendancy notables, bloodlines, and which class each ascendancy belongs to | GGG's [passive tree export](https://github.com/grindinggear/skilltree-export), published for tool makers | Downloaded once a week into `.cache/skilltree/`. It is the authority on what is on the tree now: the wiki and the game files also keep removed and league-only nodes |
+| Ruthless's tree, ascendancies and bloodlines | The same export's `ruthless.json` | Downloaded once a week into `.cache/skilltree/ruthless.json`; read like the main tree into `ruthless-poe1.json` and `tree-poe1-ruthless.json` |
+| Abyss jewel mods (the eye jewels in uniques' abyssal sockets) | poewiki.net's `mods` and `mod_spawn_weights` tables (domain 13) | Each eye jewel's pool is the mods spawning with its tag (`abyss_jewel_summoner` for the Ghastly Eye) plus `default` |
+| Named spectres (`scripts/spectre_monsters.py`) and Raise Spectre's maximum by gem level | [poedb](https://poedb.tw/), community-maintained like poewiki | Written by hand with a link per monster; the aura lines are read by the vocabulary |
+| What named effects do when the wiki doesn't say: Malediction, shrine buffs (Impenetrable, Blunderbore's Lesser Brutal and Massive), Velka's Brine Ground and Barnacles | [poedb](https://poedb.tw/) pages, linked from each statement in `scripts/mechanics_statements.py` (read 2026-11-30) | Values written by hand as named constants; uptimes are our estimates (`movingLingering`, `noFlask` in `public/buildgen.js`) |
+| Gems: tags, attribute and level requirements, stat text, cast time, effectiveness and crit at level 20 | poewiki.net's Cargo tables `items`, `skill_gems`, `skill`, `skill_levels` | `scripts/poewiki.py`: pages of 500 rows a second apart, cached a week in `.cache/poewiki/`, backing off on 429. The wiki keeps a skill's level-independent values on a "level 0" row, used when level 20 has none |
+| Uniques: category, base, requirements, implicit and explicit stat text | poewiki.net's `items` table | The version that still drops stands for the item; legacy versions are dropped |
+| Unique jewels' radius and limit | poewiki.net's `jewels` table (joined to `items`) | The size word under the item's name ("Medium", "Variable" for Thread of Hope); the sizes and rings themselves from GGG's game files (`PassiveJewelRadii`, exported into `.cache/dat/poe1-jewel-radii/`) |
+| Keystones granted by timeless jewels | poewiki.net's `passive_skills` table | Only listed in `game-poe1.json`, so poe.ninja's keystone shares can be named; the generator doesn't pick them, since they need a specific jewel |
+| What timeless jewels do to the passives in their radius | GGG's game files (`AlternateTreeVersions`, `AlternatePassiveSkills`, `AlternatePassiveAdditions`, the stat description files) | Exported into `.cache/dat/poe1-timeless/` and `.cache/dat/poe1-timeless-files/` once per patch by `scripts/timeless_conquest.py`; a typical seed, not a chosen one |
+| Skill types and support rules | GGG's game files via `pathofexile-dat` (`ActiveSkills`, `GrantedEffects`, `ActiveSkillType`, `ItemClasses`) | Exported into `.cache/dat/poe1-skills/` once per patch. Also fill in gem tags the wiki lacks |
+| Rare gear affixes and base items (the gear solver) | The Crafting tab's modifier data, from Craft of Exile's public data files (`npm run craft:build`): every mod source and base item; each base's implicit, defences and requirements from poewiki.net's `items` and `armours` tables | `scripts/build_gear_mods.py` into `public/data/craft/gear-poe1.json`, not committed. Optional: without it the generator uses fixed gear figures |
+
+Requests carry a generic client name, nothing about who runs the script. `--refresh` on `build_game_data.py` or
+`build_mechanics.py` asks again before a week is up.
+
+## What people play (poe.ninja's archetypes)
+
+**Archetypes** are poe.ninja's own pairing of an ascendancy and a main skill. `scripts/fetch_build_meta.py` asks
+poe.ninja's search once per ascendancy, which counts that ascendancy's characters by main skill: every archetype
+with 20 or more characters and its population. Auras and Vaal skills (cast beside the plain skill) don't count as
+main skills. It then asks once per archetype for the 120 most played (80 in a past league): those answers aggregate
+every matching character (the uniques worn, keystones, support gems, auras, bloodlines, as shares) and give columns
+for the top 100 characters by level (life, energy shield, EHP, DPS, the damage split and whether the damage is a hit
+or over time). Searches don't return armour, evasion, suppression or block; `fetch_build_meta.py 120 5` opens 5
+characters per archetype for those, but that costs a request each and poe.ninja rate limits it (HTTP 429), so it is
+off by default. On a 429 the requests wait as long as poe.ninja asks (30, 90, 240 s), then stop sampling;
+`--cached` rebuilds from what is already in the disk cache without asking poe.ninja anything. Medians come from the
+highest-level characters, so they describe finished builds.
+
+**Since 2026-11-23 the script can't read new builds.** poe.ninja's `data/index-state` no longer lists the build
+snapshots, and its own builds page (Covens league) now searches through `api/protected/poe1/builds/<hash>/search`, a
+path meant for its site, which this script doesn't follow. `fetch_build_meta.py` stops with that message and leaves
+the meta files as they are (Allflame and Mirage, built 2026-11-11); the refetched index-state also means `--cached`
+has no snapshot list to rebuild from.
+
+**Reading the answers.** The search answer is protobuf. Its dimension values are indexes into name lists in
+poe.ninja's "NDIC" format (`builds/dictionary/<hash>`): a header with the entry count at byte 12, the block count
+at 28 and the size of the lengths at 32, an 8-byte table entry per block, each name's length as a varint, then the
+names (worked out from the files, 2026-11-10; `parse_dictionary` raises if the lengths stop adding up). The
+per-skill `mode` column is 0 for hits (Winter Orb) and 2 for damage over time (Righteous Fire).
+
+**Which leagues.** The running softcore trade league, plus each past one poe.ninja still lists whose address is its
+name. Exilecon qualifiers are SSF events and are left out. Ancestors is left out too: it used Phrecia's
+ascendancies, and poe.ninja answers a filter on an ascendancy nobody had with the whole league. An archetype played
+in a past league with 20+ characters is marked **Proven** and ranks a quarter higher.
+
+**Traits** (`public/builds.js`): damage types are those with 25%+ of the DPS, else the skill's tags; hit or DoT is the
+majority of the measured mode, else a guess from the skill's description and a short list; the pool is energy
+shield from 70% of life + ES, life under 30%, hybrid between; a defence layer counts from a median of 20,000
+armour or evasion, 90% suppression or 50% block. Delivery (spell, melee, bow, totem, mine, trap, brand, minion,
+trigger) comes from the skill's tags, with minions told apart by name and description because Absolution carries the
+Minion tag.
+
+**Budget.** The browser prices the uniques on poe.ninja through the same proxy as the Farming tab, and an
+archetype's cost is each unique's price times the share of its players wearing it: a build half its players run
+with Mageblood costs half a Mageblood. A unique listed several times is priced as its unlinked line with the most
+listings, so uniques whose mods set the price (Watcher's Eye) read as their common roll and the cost undercounts
+builds that need a specific one. Under 5 Divines is cheap, 5 to 30 medium, more is expensive.
+
+**The questions** narrow the archetypes in order: class, ascendancy, damage type, hit or DoT, playstyle, life or
+energy shield, defence layer, budget. Any can be skipped or changed from the chain; an option that would leave
+nothing stays visible but disabled, and changing an early answer drops later ones that no longer fit. The chain is
+kept in the link (`?b=class:Witch,ascendancy:Elementalist`) and in the browser.
+
+**The spin wheel** holds up to 12 archetypes that fit the answers so far, outside the 20 most played, with 40+
+characters, top characters at a median level of 95+ and 40,000+ EHP: niche but proven playable. With none left it
+falls back to every remaining archetype and says so.
+
+In the ideas view the wheel spins over a dozen of the best ideas that fit the answers and the player bands shown.
+
+Planned next: advice rules in our own words with sources, leveling suggestions, and links to the Farming cards a
+build suits.
