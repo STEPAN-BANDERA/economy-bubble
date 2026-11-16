@@ -1,0 +1,22 @@
+#!/bin/sh
+# Runs a regression test when a commit touches the code it covers: the crafting engine (scripts/craft_regression.mjs) or
+# the Path of Building export (scripts/pob_export_regression.mjs). Enable once per clone: git config core.hooksPath .githooks
+# (Skip in an emergency with git commit --no-verify.)
+engine_files='^public/(craft\.js|craft-worker\.js)$|^scripts/craft_regression\.mjs$|^scripts/craft-regression/'
+export_files='^public/(pobexport\.js|pobimport\.js)$|^scripts/pob_export_regression\.mjs$|^scripts/pob-export-regression/'
+if git diff --cached --name-only | grep -Eq "$engine_files"; then
+  if [ ! -f public/data/craft/index-poe1.json ]; then
+    echo "pre-commit: crafting data missing (npm run craft:build); skipping the crafting regression test." >&2
+  else
+    echo "pre-commit: the crafting engine changed, running the regression test (about 2 minutes)..." >&2
+    npm run --silent test:craft || exit 1
+  fi
+fi
+if git diff --cached --name-only | grep -Eq "$export_files"; then
+  if [ ! -f public/data/craft/index-poe1.json ] || [ ! -f public/data/craft/gear-poe1.json ]; then
+    echo "pre-commit: crafting data missing (npm run craft:build); skipping the Path of Building export test." >&2
+  else
+    echo "pre-commit: the Path of Building export changed, running its regression test (seconds)..." >&2
+    npm run --silent test:pobexport || exit 1
+  fi
+fi

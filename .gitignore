@@ -1,0 +1,16 @@
+node_modules/
+.cache/
+.wrangler/
+__pycache__/
+.env
+.dev.vars
+.DS_Store
+public/data/craft/
+# poe.ninja dumps are large; only their filtered result is committed.
+*.zip
+# A local copy of GGG's patch notes, for reference while modelling; their text, not ours to publish.
+patchnotes.txt
+# Other players' Path of Building codes as pasted, for npm run check:pob-codes. They carry the game's ids of the players'
+# items: only copies cleaned by scripts/pob_export_regression.mjs --add are committed (scripts/pob-export-regression/).
+pob-code*.txt
+pob-codes/

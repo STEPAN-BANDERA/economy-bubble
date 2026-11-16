@@ -1,0 +1,2013 @@
+{
+ "source": "https://vaal.tools/mechanics/conquerors-of-wraeclast/",
+ "patch": "1.0.0",
+ "traits": {
+  "Enduring": "Adjacent Allied Troops have Endurance",
+  "Effective against Beasts": "Deals 100% more Damage to Beasts",
+  "Explodes Corpses": "Explodes Enemy Corpses",
+  "Invigorating": "Allied Troops in front are Invigorated",
+  "Rejuvenation": "Adjacent Allied Troops Regenerate Life",
+  "Blocks Ranged Attacks": "75% less Damage taken from Enemy Ranged Damage",
+  "Fire Damage": "Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+  "Targets Back Line": "Targets distant Enemy Troops",
+  "Effective against Undead": "Deals 100% more Damage to Undead",
+  "Consecrates Corpses": "Corpses of slain Enemies cannot be used",
+  "Immunity to Unholy Magic": "Takes no damage from Unholy Magic",
+  "Rebirth": "Adjacent Allied Troops are reborn once",
+  "Noxious Poisons": "Dazes close Enemy Troops, preventing them from taking actions",
+  "Hits Twice": "Deals Damage twice",
+  "Effective against Humans": "Deals 100% more Damage to Humans",
+  "Lightning Damage": "Deals 100% more Damage to Troops Vulnerable to Lightning. Deals 50% less Damage to Troops Resistant to Lightning",
+  "Thrown Weapon": "Limited range but counts as Melee",
+  "Stupefying Swarms": "Dazes distant Enemy Troops, preventing them from taking actions",
+  "Unholy Magic": "Uses Unholy Magic",
+  "Summons from Corpses": "Summons a minion from Enemy Corpses",
+  "Intangible": "90% less Physical Damage Taken",
+  "Cold Damage": "Deals 100% more Damage to Troops Vulnerable to Cold. Deals 50% less Damage to Troops Resistant to Cold",
+  "Spirit Guide": "Allied Troops in front are Intangible",
+  "Inspiring": "Aligned Allied Troops are Inspired",
+  "Breaks Shields": "Adjacent Enemy Troops cannot Block Damage",
+  "Grounded": "Resistant to Lightning",
+  "Unstoppable": "Cannot be Dazed",
+  "Melee Fire Empowerment": "Empowers Adjacent Melee Troops with Fire Damage",
+  "Effective against Gargantuan": "Deals 100% more Damage to Gargantuan",
+  "Effective against Lightweight": "Deals 100% more Damage to Lightweight",
+  "Sturdy": "50% less Physical Damage Taken",
+  "Melee Lightning Empowerment": "Empowers Adjacent Melee Troops with Lightning Damage",
+  "Vampiric": "20% more Damage and Life for each other Vampiric army placement",
+  "Lifesteal": "Leeches Life from Enemy Troops",
+  "Motivating": "Aligned Allied Troops gain Damage equal to this Troop's Damage",
+  "Siphoning Shot": "Aligned Enemy Troops are Siphoned",
+  "Martyr": "Dies at the end of battle",
+  "Undying": "Not removed from army on death",
+  "Unleashed": "100% more Damage and Life if there are no Adjacent Allied Troops"
+ },
+ "troops": [
+  {
+   "id": "adventurer",
+   "name": "Adventurer",
+   "faction": "Ezomyte",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 9,
+   "life": 1208,
+   "damage": 56,
+   "price": {
+    "amount": 67,
+    "currency": "Gold"
+   },
+   "outpostPrice": null,
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Enduring"
+   ],
+   "description": "Seasoned adventurer. Inspires allied troops in battle."
+  },
+  {
+   "id": "cultist-archer",
+   "name": "Cultist Archer",
+   "faction": "Ezomyte",
+   "tags": [
+    "Human",
+    "Lightweight",
+    "Ranged"
+   ],
+   "power": 7,
+   "life": 64,
+   "damage": 19,
+   "price": {
+    "amount": 133,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 175,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Effective against Beasts"
+   ],
+   "description": "Ranged poisoner. Excellent at taking down Beasts."
+  },
+  {
+   "id": "cultist-soothsayer",
+   "name": "Cultist Soothsayer",
+   "faction": "Ezomyte",
+   "tags": [
+    "Human",
+    "Ranged"
+   ],
+   "power": 10,
+   "life": 128,
+   "damage": 32,
+   "price": {
+    "amount": 126,
+    "currency": "Gold"
+   },
+   "outpostPrice": null,
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Explodes Corpses",
+    "Invigorating"
+   ],
+   "description": "Supportive chaos caster. Explodes corpses and empowers allies."
+  },
+  {
+   "id": "cultist-witch",
+   "name": "Cultist Witch",
+   "faction": "Ezomyte",
+   "tags": [
+    "Human",
+    "Ranged"
+   ],
+   "power": 6,
+   "life": 96,
+   "damage": 24,
+   "price": {
+    "amount": 126,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 150,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Explodes Corpses"
+   ],
+   "description": "Chaotic caster. Explodes enemy corpses when they are killed."
+  },
+  {
+   "id": "druidic-spriggans",
+   "name": "Druidic Spriggans",
+   "faction": "Ezomyte",
+   "tags": [
+    "Ranged"
+   ],
+   "power": 9,
+   "life": 192,
+   "damage": 35,
+   "price": {
+    "amount": 57,
+    "currency": "Gold"
+   },
+   "outpostPrice": null,
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Rejuvenation"
+   ],
+   "description": "Healing caster. Empowered by a Druid. Heals adjacent allies but is vulnerable to fire."
+  },
+  {
+   "id": "ezomyte-champion",
+   "name": "Ezomyte Champion",
+   "faction": "Ezomyte",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 8,
+   "life": 1024,
+   "damage": 52,
+   "price": {
+    "amount": 88,
+    "currency": "Gold"
+   },
+   "outpostPrice": null,
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Blocks Ranged Attacks"
+   ],
+   "description": "Well trained frontline soldier. Highly effective at handling ranged fire."
+  },
+  {
+   "id": "ezomyte-cleaver",
+   "name": "Ezomyte Cleaver",
+   "faction": "Ezomyte",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 6,
+   "life": 736,
+   "damage": 52,
+   "price": {
+    "amount": 113,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 150,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [],
+   "description": "Basic soldier. Effective in melee combat."
+  },
+  {
+   "id": "ezomyte-longbowman",
+   "name": "Ezomyte Longbowman",
+   "faction": "Ezomyte",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 9,
+   "life": 144,
+   "damage": 12,
+   "price": {
+    "amount": 99,
+    "currency": "Gold"
+   },
+   "outpostPrice": null,
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Fire Damage",
+    "Targets Back Line"
+   ],
+   "description": "Elite ranged soldier. Fires burning arrows at enemies furthest away on the battlefield."
+  },
+  {
+   "id": "ezomyte-sharpshooter",
+   "name": "Ezomyte Sharpshooter",
+   "faction": "Ezomyte",
+   "tags": [
+    "Human",
+    "Ranged"
+   ],
+   "power": 4,
+   "life": 160,
+   "damage": 10,
+   "price": {
+    "amount": 82,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 100,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Fire Damage"
+   ],
+   "description": "Basic ranged soldier. Fires burning arrows at very long range."
+  },
+  {
+   "id": "ezomyte-soldier",
+   "name": "Ezomyte Soldier",
+   "faction": "Ezomyte",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 4,
+   "life": 512,
+   "damage": 26,
+   "price": {
+    "amount": 75,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 100,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Blocks Ranged Attacks"
+   ],
+   "description": "Basic frontline soldier. Highly effective at handling ranged fire."
+  },
+  {
+   "id": "hedge-knight",
+   "name": "Hedge Knight",
+   "faction": "Ezomyte",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 8,
+   "life": 608,
+   "damage": 54,
+   "price": {
+    "amount": 155,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 200,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Effective against Undead",
+    "Consecrates Corpses"
+   ],
+   "description": "Elite soldier. Particularly effective against Undead but suited to all melee combat."
+  },
+  {
+   "id": "iron-pyromancer",
+   "name": "Iron Pyromancer",
+   "faction": "Ezomyte",
+   "tags": [
+    "Human",
+    "Ranged"
+   ],
+   "power": 13,
+   "life": 298,
+   "damage": 33,
+   "price": {
+    "amount": 91,
+    "currency": "Gold"
+   },
+   "outpostPrice": null,
+   "weakTo": [],
+   "resists": [
+    "fire"
+   ],
+   "traits": [
+    "Fire Damage"
+   ],
+   "description": "Powerful ranged fire caster. Has resistance to enemy fire damage."
+  },
+  {
+   "id": "iron-thaumaturgist",
+   "name": "Iron Thaumaturgist",
+   "faction": "Ezomyte",
+   "tags": [
+    "Human",
+    "Ranged"
+   ],
+   "power": 8,
+   "life": 176,
+   "damage": 21,
+   "price": {
+    "amount": 166,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 200,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Fire Damage"
+   ],
+   "description": "Basic ranged caster. Their fire magic is particularly effective against Humans."
+  },
+  {
+   "id": "royal-knight",
+   "name": "Royal Knight",
+   "faction": "Ezomyte",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 12,
+   "life": 912,
+   "damage": 73,
+   "price": {
+    "amount": 90,
+    "currency": "Gold"
+   },
+   "outpostPrice": null,
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Effective against Undead",
+    "Consecrates Corpses",
+    "Immunity to Unholy Magic"
+   ],
+   "description": "Elite soldier. Effective against Undead and immune to their magic."
+  },
+  {
+   "id": "seraph-of-blind-devotion",
+   "name": "Seraph of Blind Devotion",
+   "faction": "Ezomyte",
+   "tags": [
+    "Melee"
+   ],
+   "power": 40,
+   "life": 9000,
+   "damage": 200,
+   "price": {
+    "amount": 777,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 1000,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Rebirth"
+   ],
+   "description": "The pride of the Ezomyte Church. Adjacent allied troops will be reborn."
+  },
+  {
+   "id": "skeleton-spriggan",
+   "name": "Skeleton Spriggan",
+   "faction": "Ezomyte",
+   "tags": [
+    "Ranged"
+   ],
+   "power": 6,
+   "life": 192,
+   "damage": 23,
+   "price": {
+    "amount": 123,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 150,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Rejuvenation"
+   ],
+   "description": "Basic healing caster. Heals adjacent allies but is vulnerable to fire attacks."
+  },
+  {
+   "id": "bewitching-serpent",
+   "name": "Bewitching Serpent",
+   "faction": "Maraketh",
+   "tags": [
+    "Beast",
+    "Melee"
+   ],
+   "power": 11,
+   "life": 1360,
+   "damage": 70,
+   "price": {
+    "amount": 106,
+    "currency": "Gold"
+   },
+   "outpostPrice": null,
+   "weakTo": [
+    "lightning"
+   ],
+   "resists": [],
+   "traits": [
+    "Noxious Poisons"
+   ],
+   "description": "Durable front-line Beast. Dazes enemy melee units."
+  },
+  {
+   "id": "chained-chimera",
+   "name": "Chained Chimera",
+   "faction": "Maraketh",
+   "tags": [
+    "Beast",
+    "Gargantuan",
+    "Melee"
+   ],
+   "power": 31,
+   "life": 4912,
+   "damage": 78,
+   "price": {
+    "amount": 619,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 775,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "lightning"
+   ],
+   "resists": [],
+   "traits": [
+    "Fire Damage",
+    "Hits Twice"
+   ],
+   "description": "Devastation on the battlefield. Both durable and able to rip through enemies at close range."
+  },
+  {
+   "id": "faridun-butcher",
+   "name": "Faridun Butcher",
+   "faction": "Maraketh",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 13,
+   "life": 400,
+   "damage": 100,
+   "price": {
+    "amount": 137,
+    "currency": "Gold"
+   },
+   "outpostPrice": null,
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Effective against Humans"
+   ],
+   "description": "Offence-focused elite soldier. Cuts down foes in melee but has little staying power."
+  },
+  {
+   "id": "faridun-corpse-strider",
+   "name": "Faridun Corpse Strider",
+   "faction": "Maraketh",
+   "tags": [
+    "Undead",
+    "Melee"
+   ],
+   "power": 21,
+   "life": 2448,
+   "damage": 62,
+   "price": {
+    "amount": 333,
+    "currency": "Gold"
+   },
+   "outpostPrice": null,
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Lightning Damage",
+    "Thrown Weapon"
+   ],
+   "description": "Grotesque Undead creature. Delivers piercing lightning attacks."
+  },
+  {
+   "id": "faridun-heavy-infantry",
+   "name": "Faridun Heavy Infantry",
+   "faction": "Maraketh",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 7,
+   "life": 1163,
+   "damage": 33,
+   "price": {
+    "amount": 44,
+    "currency": "Gold"
+   },
+   "outpostPrice": null,
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Blocks Ranged Attacks"
+   ],
+   "description": "Elite frontline soldier. Highly effective at handling ranged fire."
+  },
+  {
+   "id": "faridun-impaler",
+   "name": "Faridun Impaler",
+   "faction": "Maraketh",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 11,
+   "life": 752,
+   "damage": 76,
+   "price": {
+    "amount": 124,
+    "currency": "Gold"
+   },
+   "outpostPrice": null,
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Lightning Damage"
+   ],
+   "description": "Powerful lightning-infused soldier. Very effective in melee combat."
+  },
+  {
+   "id": "faridun-javelineer",
+   "name": "Faridun Javelineer",
+   "faction": "Maraketh",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 5,
+   "life": 464,
+   "damage": 24,
+   "price": {
+    "amount": 107,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 125,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Thrown Weapon"
+   ],
+   "description": "Mid-ranged melee fighter. Can throw weapon a limited distance."
+  },
+  {
+   "id": "faridun-plaguebringer",
+   "name": "Faridun Plaguebringer",
+   "faction": "Maraketh",
+   "tags": [
+    "Undead",
+    "Ranged"
+   ],
+   "power": 11,
+   "life": 144,
+   "damage": 18,
+   "price": {
+    "amount": 71,
+    "currency": "Gold"
+   },
+   "outpostPrice": null,
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Stupefying Swarms",
+    "Unholy Magic",
+    "Summons from Corpses"
+   ],
+   "description": "Specialised long-range caster. Dazes enemy ranged units. Creates locusts from corpses."
+  },
+  {
+   "id": "faridun-spearwoman",
+   "name": "Faridun Spearwoman",
+   "faction": "Maraketh",
+   "tags": [
+    "Human",
+    "Lightweight",
+    "Melee"
+   ],
+   "power": 5,
+   "life": 464,
+   "damage": 32,
+   "price": {
+    "amount": 97,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 125,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Effective against Beasts"
+   ],
+   "description": "Lightweight, agile soldier. Effective against Beasts."
+  },
+  {
+   "id": "faridun-swordsman",
+   "name": "Faridun Swordsman",
+   "faction": "Maraketh",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 6,
+   "life": 352,
+   "damage": 32,
+   "price": {
+    "amount": 122,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 150,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Hits Twice"
+   ],
+   "description": "Swift close-quarters troop. Performs rapid strikes against enemies."
+  },
+  {
+   "id": "faridun-tormentor",
+   "name": "Faridun Tormentor",
+   "faction": "Maraketh",
+   "tags": [
+    "Undead",
+    "Ranged"
+   ],
+   "power": 7,
+   "life": 80,
+   "damage": 10,
+   "price": {
+    "amount": 139,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 175,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Stupefying Swarms",
+    "Unholy Magic"
+   ],
+   "description": "Specialised long-range caster. Dazes enemy ranged units, preventing them from fighting back."
+  },
+  {
+   "id": "serpent-clan",
+   "name": "Serpent Clan",
+   "faction": "Maraketh",
+   "tags": [
+    "Beast",
+    "Melee"
+   ],
+   "power": 6,
+   "life": 704,
+   "damage": 28,
+   "price": {
+    "amount": 114,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 150,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "lightning"
+   ],
+   "resists": [],
+   "traits": [
+    "Noxious Poisons"
+   ],
+   "description": "Durable front-line Beast. Dazes enemy melee units, preventing them from fighting back."
+  },
+  {
+   "id": "ancestral-channeler",
+   "name": "Ancestral Channeler",
+   "faction": "Karui",
+   "tags": [
+    "Ranged"
+   ],
+   "power": 8,
+   "life": 224,
+   "damage": 31,
+   "price": {
+    "amount": 164,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 200,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire",
+    "cold",
+    "lightning"
+   ],
+   "resists": [],
+   "traits": [
+    "Intangible",
+    "Cold Damage"
+   ],
+   "description": "Spirit frost-caster. Enemy physical attacks have little effect, but is susceptible to elemental damage."
+  },
+  {
+   "id": "ancestral-guide",
+   "name": "Ancestral Guide",
+   "faction": "Karui",
+   "tags": [
+    "Ranged"
+   ],
+   "power": 14,
+   "life": 480,
+   "damage": 45,
+   "price": {
+    "amount": 30,
+    "currency": "Jade"
+   },
+   "outpostPrice": null,
+   "weakTo": [
+    "fire",
+    "cold",
+    "lightning"
+   ],
+   "resists": [],
+   "traits": [
+    "Intangible",
+    "Cold Damage",
+    "Spirit Guide"
+   ],
+   "description": "Spirit frost-caster. Guides allies in front to the spirit realm, making them intangible."
+  },
+  {
+   "id": "ancestral-hornbearer",
+   "name": "Ancestral Hornbearer",
+   "faction": "Karui",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 7,
+   "life": 720,
+   "damage": 40,
+   "price": {
+    "amount": 144,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 175,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Inspiring"
+   ],
+   "description": "Supportive melee warrior. Boosts the damage of aligned allies."
+  },
+  {
+   "id": "ancestral-warrior",
+   "name": "Ancestral Warrior",
+   "faction": "Karui",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 9,
+   "life": 1760,
+   "damage": 45,
+   "price": {
+    "amount": 181,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 225,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Breaks Shields"
+   ],
+   "description": "Disruptive warrior. Breaks through enemy shields."
+  },
+  {
+   "id": "blackbark-demolisher",
+   "name": "Blackbark Demolisher",
+   "faction": "Karui",
+   "tags": [
+    "Melee"
+   ],
+   "power": 16,
+   "life": 2928,
+   "damage": 64,
+   "price": {
+    "amount": 25,
+    "currency": "Jade"
+   },
+   "outpostPrice": null,
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Breaks Shields",
+    "Fire Damage"
+   ],
+   "description": "Disruptive molten warrior. Breaks through shields and inflicts fire damage."
+  },
+  {
+   "id": "honoured-warmaster",
+   "name": "Honoured Warmaster",
+   "faction": "Karui",
+   "tags": [
+    "Melee"
+   ],
+   "power": 13,
+   "life": 1568,
+   "damage": 89,
+   "price": {
+    "amount": 30,
+    "currency": "Jade"
+   },
+   "outpostPrice": null,
+   "weakTo": [],
+   "resists": [
+    "lightning"
+   ],
+   "traits": [
+    "Grounded"
+   ],
+   "description": "Jade fighter. Has resistance to lightning damage."
+  },
+  {
+   "id": "jade-spearwoman",
+   "name": "Jade Spearwoman",
+   "faction": "Karui",
+   "tags": [
+    "Melee"
+   ],
+   "power": 15,
+   "life": 587,
+   "damage": 80,
+   "price": {
+    "amount": 40,
+    "currency": "Jade"
+   },
+   "outpostPrice": null,
+   "weakTo": [],
+   "resists": [
+    "lightning"
+   ],
+   "traits": [
+    "Grounded",
+    "Thrown Weapon"
+   ],
+   "description": "Aggressive mid-ranged warrioress. Has resistance to lightning damage."
+  },
+  {
+   "id": "jade-warrior",
+   "name": "Jade Warrior",
+   "faction": "Karui",
+   "tags": [
+    "Melee"
+   ],
+   "power": 11,
+   "life": 1995,
+   "damage": 44,
+   "price": {
+    "amount": 25,
+    "currency": "Jade"
+   },
+   "outpostPrice": null,
+   "weakTo": [],
+   "resists": [
+    "lightning"
+   ],
+   "traits": [
+    "Grounded"
+   ],
+   "description": "Durable ancestral warrior. Has resistance to lightning damage."
+  },
+  {
+   "id": "karui-warrior",
+   "name": "Karui Warrior",
+   "faction": "Karui",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 6,
+   "life": 1376,
+   "damage": 32,
+   "price": {
+    "amount": 120,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 150,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [],
+   "description": "Tanky melee warrior."
+  },
+  {
+   "id": "ngamahu-devastator",
+   "name": "Ngamahu Devastator",
+   "faction": "Karui",
+   "tags": [
+    "Beast",
+    "Melee"
+   ],
+   "power": 26,
+   "life": 1936,
+   "damage": 152,
+   "price": {
+    "amount": 50,
+    "currency": "Jade"
+   },
+   "outpostPrice": null,
+   "weakTo": [
+    "lightning"
+   ],
+   "resists": [
+    "fire"
+   ],
+   "traits": [
+    "Unstoppable",
+    "Fire Damage"
+   ],
+   "description": "Mighty Karui War-Beast. Deals devastating fire-infused slams and is immune to being dazed."
+  },
+  {
+   "id": "ngamahu-ravager",
+   "name": "Ngamahu Ravager",
+   "faction": "Karui",
+   "tags": [
+    "Beast",
+    "Melee"
+   ],
+   "power": 16,
+   "life": 1880,
+   "damage": 90,
+   "price": {
+    "amount": 30,
+    "currency": "Jade"
+   },
+   "outpostPrice": null,
+   "weakTo": [
+    "lightning"
+   ],
+   "resists": [],
+   "traits": [
+    "Unstoppable",
+    "Fire Damage"
+   ],
+   "description": "Mighty Karui War-Beast. Deals devastating fire-infused slams and is immune to being dazed."
+  },
+  {
+   "id": "primal-spirit",
+   "name": "Primal Spirit",
+   "faction": "Karui",
+   "tags": [
+    "Beast",
+    "Melee"
+   ],
+   "power": 10,
+   "life": 1560,
+   "damage": 70,
+   "price": {
+    "amount": 198,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 250,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "lightning"
+   ],
+   "resists": [],
+   "traits": [
+    "Unstoppable"
+   ],
+   "description": "Indomitable Beast. Cannot be halted by enemy daze abilities."
+  },
+  {
+   "id": "spearfisher",
+   "name": "Spearfisher",
+   "faction": "Karui",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 7,
+   "life": 304,
+   "damage": 26,
+   "price": {
+    "amount": 142,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 175,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Effective against Beasts",
+    "Thrown Weapon"
+   ],
+   "description": "Mid-ranged troop. Adept at hunting Beasts. Can throw weapon a limited distance."
+  },
+  {
+   "id": "tasalio-trawler",
+   "name": "Tasalio Trawler",
+   "faction": "Karui",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 7,
+   "life": 592,
+   "damage": 46,
+   "price": {
+    "amount": 138,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 175,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Cold Damage",
+    "Effective against Beasts"
+   ],
+   "description": "Karui melee warrior. Wields ice magic of particular effectiveness against Beasts."
+  },
+  {
+   "id": "azak-mauler",
+   "name": "Azak Mauler",
+   "faction": "Factionless",
+   "tags": [
+    "Human",
+    "Gargantuan",
+    "Melee"
+   ],
+   "power": 11,
+   "life": 1360,
+   "damage": 95,
+   "price": null,
+   "outpostPrice": {
+    "amount": 275,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [],
+   "description": "Dauntless giant. A formidable addition to your front line."
+  },
+  {
+   "id": "azak-shaman",
+   "name": "Azak Shaman",
+   "faction": "Factionless",
+   "tags": [
+    "Human",
+    "Ranged"
+   ],
+   "power": 7,
+   "life": 184,
+   "damage": 21,
+   "price": null,
+   "outpostPrice": {
+    "amount": 175,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Melee Fire Empowerment"
+   ],
+   "description": "Fiery support caster. Empowers adjacent melee allies with fire magic."
+  },
+  {
+   "id": "azak-spearfighter",
+   "name": "Azak Spearfighter",
+   "faction": "Factionless",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 7,
+   "life": 611,
+   "damage": 57,
+   "price": null,
+   "outpostPrice": {
+    "amount": 175,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Effective against Gargantuan"
+   ],
+   "description": "Savage melee fighter. Trained to take down large enemies."
+  },
+  {
+   "id": "azak-throatcutter",
+   "name": "Azak Throatcutter",
+   "faction": "Factionless",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 3,
+   "life": 336,
+   "damage": 27,
+   "price": null,
+   "outpostPrice": {
+    "amount": 75,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [],
+   "description": "Basic warrior. Effective in melee combat."
+  },
+  {
+   "id": "drudge-osseodon",
+   "name": "Drudge Osseodon",
+   "faction": "Factionless",
+   "tags": [
+    "Beast",
+    "Gargantuan",
+    "Melee"
+   ],
+   "power": 12,
+   "life": 2368,
+   "damage": 76,
+   "price": null,
+   "outpostPrice": {
+    "amount": 300,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "lightning"
+   ],
+   "resists": [],
+   "traits": [],
+   "description": "Colossal Beast. Resilient and strong."
+  },
+  {
+   "id": "elephant-tortoise",
+   "name": "Elephant Tortoise",
+   "faction": "Factionless",
+   "tags": [
+    "Beast",
+    "Gargantuan",
+    "Melee"
+   ],
+   "power": 32,
+   "life": 3392,
+   "damage": 120,
+   "price": null,
+   "outpostPrice": {
+    "amount": 800,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "lightning"
+   ],
+   "resists": [],
+   "traits": [
+    "Effective against Lightweight"
+   ],
+   "description": "Immense creature. Difficult to fell and effective against small enemies."
+  },
+  {
+   "id": "faithful-archer",
+   "name": "Faithful Archer",
+   "faction": "Factionless",
+   "tags": [
+    "Human",
+    "Ranged"
+   ],
+   "power": 9,
+   "life": 144,
+   "damage": 24,
+   "price": null,
+   "outpostPrice": null,
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Fire Damage"
+   ],
+   "description": "Basic ranged soldier. Fires volleys of flaming arrows."
+  },
+  {
+   "id": "feral-kin",
+   "name": "Feral Kin",
+   "faction": "Factionless",
+   "tags": [
+    "Lightweight",
+    "Melee"
+   ],
+   "power": 2,
+   "life": 288,
+   "damage": 8,
+   "price": null,
+   "outpostPrice": {
+    "amount": 50,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Hits Twice"
+   ],
+   "description": "Small, nimble melee warrior. Makes up for its size in attack speed."
+  },
+  {
+   "id": "gargoyle-demon",
+   "name": "Gargoyle Demon",
+   "faction": "Factionless",
+   "tags": [
+    "Melee"
+   ],
+   "power": 8,
+   "life": 825,
+   "damage": 42,
+   "price": null,
+   "outpostPrice": {
+    "amount": 200,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [
+    "physical"
+   ],
+   "traits": [
+    "Sturdy",
+    "Blocks Ranged Attacks"
+   ],
+   "description": "Resilient melee monster. Withstands most physical attacks but is weak against elemental forces."
+  },
+  {
+   "id": "gemling-shieldbearer",
+   "name": "Gemling Shieldbearer",
+   "faction": "Factionless",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 11,
+   "life": 2038,
+   "damage": 42,
+   "price": null,
+   "outpostPrice": {
+    "amount": 275,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Blocks Ranged Attacks"
+   ],
+   "description": "Highly resilient soldier. Their shields repel most ranged attacks."
+  },
+  {
+   "id": "gemling-sniper",
+   "name": "Gemling Sniper",
+   "faction": "Factionless",
+   "tags": [
+    "Human",
+    "Ranged"
+   ],
+   "power": 9,
+   "life": 144,
+   "damage": 18,
+   "price": null,
+   "outpostPrice": {
+    "amount": 225,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [],
+   "description": "Long-ranged soldier. Targets enemy back lines."
+  },
+  {
+   "id": "lost-men-brute",
+   "name": "Lost Men Brute",
+   "faction": "Factionless",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 6,
+   "life": 789,
+   "damage": 38,
+   "price": null,
+   "outpostPrice": {
+    "amount": 150,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Blocks Ranged Attacks"
+   ],
+   "description": "Tough warrior. Their large shields are effective at resisting ranged attacks."
+  },
+  {
+   "id": "lost-men-zealot",
+   "name": "Lost Men Zealot",
+   "faction": "Factionless",
+   "tags": [
+    "Human",
+    "Ranged"
+   ],
+   "power": 7,
+   "life": 184,
+   "damage": 14,
+   "price": null,
+   "outpostPrice": {
+    "amount": 175,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Unholy Magic",
+    "Melee Lightning Empowerment",
+    "Lightning Damage"
+   ],
+   "description": "Unholy, lightning-imbued caster. Infuses adjacent melee allies with lightning."
+  },
+  {
+   "id": "quadrilla",
+   "name": "Quadrilla",
+   "faction": "Factionless",
+   "tags": [
+    "Beast",
+    "Melee"
+   ],
+   "power": 10,
+   "life": 816,
+   "damage": 87,
+   "price": null,
+   "outpostPrice": {
+    "amount": 250,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "lightning"
+   ],
+   "resists": [],
+   "traits": [
+    "Breaks Shields"
+   ],
+   "description": "Deadly melee Beast. Its powerful attacks can break enemy shields."
+  },
+  {
+   "id": "righteous-axewielder",
+   "name": "Righteous Axewielder",
+   "faction": "Factionless",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 9,
+   "life": 672,
+   "damage": 61,
+   "price": null,
+   "outpostPrice": null,
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Fire Damage"
+   ],
+   "description": "Fire-imbued melee warrior. Can summon righteous fire to empower their attacks."
+  },
+  {
+   "id": "shaman-kin",
+   "name": "Shaman Kin",
+   "faction": "Factionless",
+   "tags": [
+    "Lightweight",
+    "Ranged"
+   ],
+   "power": 5,
+   "life": 128,
+   "damage": 13,
+   "price": null,
+   "outpostPrice": {
+    "amount": 125,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Lightning Damage"
+   ],
+   "description": "Small, ranged caster. Hurls lightning bolts at enemies."
+  },
+  {
+   "id": "skulking-ghoul",
+   "name": "Skulking Ghoul",
+   "faction": "Factionless",
+   "tags": [
+    "Undead",
+    "Melee"
+   ],
+   "power": 1,
+   "life": 144,
+   "damage": 8,
+   "price": null,
+   "outpostPrice": {
+    "amount": 25,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Vampiric",
+    "Lifesteal"
+   ],
+   "description": "Weak Undead monster. Easy to amass."
+  },
+  {
+   "id": "spined-necromancer",
+   "name": "Spined Necromancer",
+   "faction": "Factionless",
+   "tags": [
+    "Melee"
+   ],
+   "power": 6,
+   "life": 672,
+   "damage": 54,
+   "price": {
+    "amount": 155,
+    "currency": "Gold"
+   },
+   "outpostPrice": {
+    "amount": 150,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Unholy Magic",
+    "Summons from Corpses"
+   ],
+   "description": "Unholy caster. Resurrects enemy corpses as loyal minions."
+  },
+  {
+   "id": "subdued-behemoth",
+   "name": "Subdued Behemoth",
+   "faction": "Factionless",
+   "tags": [
+    "Beast",
+    "Gargantuan",
+    "Melee"
+   ],
+   "power": 18,
+   "life": 1216,
+   "damage": 37,
+   "price": null,
+   "outpostPrice": {
+    "amount": 450,
+    "currency": "Gold"
+   },
+   "weakTo": [
+    "lightning"
+   ],
+   "resists": [],
+   "traits": [],
+   "description": "Colossal tamed Beast. Steered by Kin Stabbers."
+  },
+  {
+   "id": "twilight-order-officer",
+   "name": "Twilight Order Officer",
+   "faction": "Factionless",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 8,
+   "life": 736,
+   "damage": 52,
+   "price": null,
+   "outpostPrice": null,
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [],
+   "description": "Basic soldier. Effective in melee combat."
+  },
+  {
+   "id": "twilight-order-priest",
+   "name": "Twilight Order Priest",
+   "faction": "Factionless",
+   "tags": [
+    "Human",
+    "Ranged"
+   ],
+   "power": 7,
+   "life": 1168,
+   "damage": 17,
+   "price": null,
+   "outpostPrice": null,
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Rejuvenation"
+   ],
+   "description": "Healing caster. Regenerates the life of adjacent allies."
+  },
+  {
+   "id": "twilight-order-soldier",
+   "name": "Twilight Order Soldier",
+   "faction": "Factionless",
+   "tags": [
+    "Human",
+    "Melee"
+   ],
+   "power": 6,
+   "life": 533,
+   "damage": 50,
+   "price": null,
+   "outpostPrice": null,
+   "weakTo": [
+    "fire"
+   ],
+   "resists": [],
+   "traits": [
+    "Blocks Ranged Attacks"
+   ],
+   "description": "Basic frontline soldier. Highly effective at handling ranged fire."
+  },
+  {
+   "id": "wardrum-kin",
+   "name": "Wardrum Kin",
+   "faction": "Factionless",
+   "tags": [
+    "Lightweight",
+    "Melee"
+   ],
+   "power": 9,
+   "life": 144,
+   "damage": 8,
+   "price": null,
+   "outpostPrice": {
+    "amount": 225,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Motivating"
+   ],
+   "description": "Lightweight support troop. Boosts the damage of aligned allies."
+  },
+  {
+   "id": "blood-army",
+   "name": "Blood Army",
+   "faction": "Sanguar",
+   "tags": [
+    "Undead",
+    "Melee"
+   ],
+   "power": 14,
+   "life": 2304,
+   "damage": 103,
+   "price": null,
+   "outpostPrice": {
+    "amount": 350,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Vampiric",
+    "Lifesteal"
+   ],
+   "description": "Commanded by a Courtesan, their bloodlust is deadly when well directed."
+  },
+  {
+   "id": "blood-horde",
+   "name": "Blood Horde",
+   "faction": "Sanguar",
+   "tags": [
+    "Undead",
+    "Melee"
+   ],
+   "power": 7,
+   "life": 1392,
+   "damage": 44,
+   "price": null,
+   "outpostPrice": {
+    "amount": 175,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Vampiric",
+    "Lifesteal"
+   ],
+   "description": "An unruly horde, thirsty for blood."
+  },
+  {
+   "id": "bloodbound-archer",
+   "name": "Bloodbound Archer",
+   "faction": "Sanguar",
+   "tags": [
+    "Undead",
+    "Ranged"
+   ],
+   "power": 13,
+   "life": 160,
+   "damage": 40,
+   "price": null,
+   "outpostPrice": {
+    "amount": 325,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Vampiric",
+    "Lifesteal",
+    "Siphoning Shot"
+   ],
+   "description": "Deadly archer. Drains the life force of opposing foes, weakening them before the battle starts."
+  },
+  {
+   "id": "bloodbound-axewielder",
+   "name": "Bloodbound Axewielder",
+   "faction": "Sanguar",
+   "tags": [
+    "Undead",
+    "Melee"
+   ],
+   "power": 13,
+   "life": 1616,
+   "damage": 280,
+   "price": null,
+   "outpostPrice": {
+    "amount": 325,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Vampiric",
+    "Lifesteal",
+    "Martyr"
+   ],
+   "description": "Explosive warriors. Their very life force is consumed as they fight, leaving empty husks after the battle."
+  },
+  {
+   "id": "bloodbound-officer",
+   "name": "Bloodbound Officer",
+   "faction": "Sanguar",
+   "tags": [
+    "Undead",
+    "Melee"
+   ],
+   "power": 10,
+   "life": 1664,
+   "damage": 48,
+   "price": null,
+   "outpostPrice": {
+    "amount": 250,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Vampiric",
+    "Lifesteal",
+    "Enduring"
+   ],
+   "description": "Inspiring leaders. Their words strengthen the flesh of their allies."
+  },
+  {
+   "id": "bloodbound-priest",
+   "name": "Bloodbound Priest",
+   "faction": "Sanguar",
+   "tags": [
+    "Undead",
+    "Ranged"
+   ],
+   "power": 15,
+   "life": 2160,
+   "damage": 40,
+   "price": null,
+   "outpostPrice": {
+    "amount": 375,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Vampiric",
+    "Lifesteal"
+   ],
+   "description": "Supportive caster."
+  },
+  {
+   "id": "bloodbound-retinue",
+   "name": "Bloodbound Retinue",
+   "faction": "Sanguar",
+   "tags": [
+    "Undead",
+    "Melee"
+   ],
+   "power": 15,
+   "life": 2800,
+   "damage": 100,
+   "price": null,
+   "outpostPrice": {
+    "amount": 375,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Vampiric",
+    "Lifesteal",
+    "Enduring"
+   ],
+   "description": "Led by a Blood Knight. Inspiring leaders become formidable combatants in their own right."
+  },
+  {
+   "id": "bloodbound-soldier",
+   "name": "Bloodbound Soldier",
+   "faction": "Sanguar",
+   "tags": [
+    "Undead",
+    "Melee"
+   ],
+   "power": 6,
+   "life": 918,
+   "damage": 32,
+   "price": null,
+   "outpostPrice": {
+    "amount": 150,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Vampiric",
+    "Lifesteal",
+    "Blocks Ranged Attacks"
+   ],
+   "description": "A disposable front line. The weakest vampires are given shields and used to soak enemy fire."
+  },
+  {
+   "id": "execratus-poleaxe",
+   "name": "Execratus Poleaxe",
+   "faction": "Sanguar",
+   "tags": [
+    "Undead",
+    "Melee"
+   ],
+   "power": 7,
+   "life": 328,
+   "damage": 21,
+   "price": null,
+   "outpostPrice": {
+    "amount": 175,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Vampiric",
+    "Lifesteal",
+    "Undying"
+   ],
+   "description": "The true form of undead. You may remove their head and burn their bodies, but they always return."
+  },
+  {
+   "id": "sanguar-chimera",
+   "name": "Sanguar Chimera",
+   "faction": "Sanguar",
+   "tags": [
+    "Undead",
+    "Melee"
+   ],
+   "power": 36,
+   "life": 3600,
+   "damage": 125,
+   "price": null,
+   "outpostPrice": {
+    "amount": 900,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Vampiric",
+    "Lifesteal",
+    "Unleashed"
+   ],
+   "description": "An undead monstrosity. When it has room to run rampant it shows no mercy."
+  },
+  {
+   "id": "winged-horror",
+   "name": "Winged Horror",
+   "faction": "Sanguar",
+   "tags": [
+    "Undead",
+    "Ranged"
+   ],
+   "power": 4,
+   "life": 64,
+   "damage": 16,
+   "price": null,
+   "outpostPrice": {
+    "amount": 100,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Vampiric",
+    "Lifesteal",
+    "Lightning Damage"
+   ],
+   "description": "Undead ranged creature. Inflicts lightning damage."
+  },
+  {
+   "id": "wyvern-bat",
+   "name": "Wyvern Bat",
+   "faction": "Sanguar",
+   "tags": [
+    "Undead",
+    "Melee"
+   ],
+   "power": 25,
+   "life": 2816,
+   "damage": 87,
+   "price": null,
+   "outpostPrice": {
+    "amount": 625,
+    "currency": "Gold"
+   },
+   "weakTo": [],
+   "resists": [],
+   "traits": [
+    "Vampiric",
+    "Lifesteal",
+    "Noxious Poisons"
+   ],
+   "description": "Unnerving creatures. An overwhelming screech dazes enemies in front of them."
+  }
+ ]
+}

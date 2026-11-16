@@ -1,0 +1,82 @@
+{
+ "note": "Plan costs (chaos) at the frozen prices. Written by scripts/craft_regression.mjs --update.",
+ "dataBuilt": "2026-12-31",
+ "items": {
+  "Kinetic Wand (mana, veiled chaos penetration, bench spell damage; crit multi, crit chance, attack speed)": {
+   "Best mix of everything": {
+    "name": "Best mix of everything",
+    "cost": 22010.5758249658
+   },
+   "Suffixes first": {
+    "name": "Suffixes first, then prefixes",
+    "cost": 22010.575824967593
+   },
+   "Prefixes first": {
+    "name": "Prefixes first, then suffixes",
+    "cost": 22350.394376875913
+   },
+   "Harvest reforges": {
+    "name": "Harvest reforges",
+    "cost": 78448.82011656855
+   },
+   "Chaos spam": {
+    "name": "Chaos spam",
+    "cost": 108264.65891294181
+   },
+   "Veiled Chaos spam": {
+    "name": "Veiled Chaos spam",
+    "cost": 192704.47322625853
+   },
+   "Alteration / Regal": {
+    "name": "Alteration / Regal",
+    "cost": 217225.12295458524
+   },
+   "Fossils": {
+    "name": "Fossils",
+    "cost": 87636.65278280663
+   },
+   "fosclicks": {
+    "name": "Fossils, fewest clicks",
+    "cost": 756960.119782
+   }
+  },
+  "Opal Wand (+1 spell gems, +1 chaos spell gems, veiled chaos damage; chaos DoT multi, DoT multi, bench cast speed)": {
+   "Best mix of everything": {
+    "name": "Best mix of everything",
+    "cost": 30049.483726520713
+   },
+   "Suffixes first": {
+    "name": "Suffixes first, then prefixes",
+    "cost": 47311.71418113738
+   },
+   "Prefixes first": {
+    "name": "Prefixes first, then suffixes",
+    "cost": 48057.452210024734
+   },
+   "Chaos spam": {
+    "name": "Chaos spam",
+    "cost": 104754.35178486691
+   },
+   "Veiled Chaos spam": {
+    "name": "Veiled Chaos spam",
+    "cost": 134475.84603300676
+   },
+   "Harvest reforges": {
+    "name": "Harvest reforges",
+    "cost": 166397.44844677718
+   },
+   "Alteration / Regal": {
+    "name": "Alteration / Regal",
+    "cost": 186760.61140798384
+   },
+   "Fossils": {
+    "name": "Fossils",
+    "cost": 98959.06934852258
+   },
+   "fosclicks": {
+    "name": "Fossils, fewest clicks",
+    "cost": 1292549.0313499998
+   }
+  }
+ }
+}
