@@ -1,0 +1,64 @@
+"""The game's item classes, damage types and gear slots, read from public/data/definitions.json (written once there; the pages read
+the same file through public/definitions.js). Each list or map below is derived from it, so a class or slot is
+added in one place.
+
+    from definitions import WEAPON_CLASSES, ARMOUR_CLASSES, ...
+"""
+import json
+from pathlib import Path
+
+from text_files import read_utf8
+
+DEFINITIONS_FILE = Path(__file__).resolve().parent.parent / "public" / "data" / "definitions.json"
+DEFINITIONS = json.loads(read_utf8(DEFINITIONS_FILE))
+ITEM_CLASSES = DEFINITIONS["itemClasses"]
+SLOTS = DEFINITIONS["slots"]
+DAMAGE_TYPE_DEFINITIONS = DEFINITIONS["damageTypes"]
+DAMAGE_TYPE_GROUPS = DEFINITIONS["damageTypeGroups"]
+
+
+def classes_where(test):
+    """The class names (in the file's order) whose definition passes the test."""
+    names = []
+    for name, definition in ITEM_CLASSES.items():
+        if test(definition):
+            names.append(name)
+    return names
+
+
+# Every class a base item of the gear can be (rings to two-handed maces; jewels and flasks aren't gear bases), in the
+# order of poewiki's base item query.
+BASE_ITEM_CLASSES = classes_where(lambda definition: definition["slot"] not in ("jewel", "flask"))
+# Weapons and armour pieces: their damage and defence lines are local (the item's own numbers).
+WEAPON_CLASSES = set(classes_where(lambda definition: definition["slot"] == "weapon"))
+ARMOUR_CLASSES = set(classes_where(lambda definition: definition.get("armour", False)))
+# A class -> the vocabulary's weapon tag (weapon rules of skills and supports): the weapons and the shield.
+WEAPON_TAG_OF_CLASS = {name: definition["tag"] for name, definition in ITEM_CLASSES.items() if "tag" in definition}
+# The two-handed sword, axe and mace classes -> the generator's two-handed weapon kinds.
+TWO_HANDED_KIND_OF_CLASS = {name: definition["kind"] for name, definition in ITEM_CLASSES.items()
+                            if definition.get("hands") == 2 and definition.get("kind") != definition.get("tag")}
+# The classes an attack build's weapon is crafted on -> its weapon kind, and their Craft of Exile base ids.
+ATTACK_BASE_KIND_OF_CLASS = {name: definition["kind"] for name, definition in ITEM_CLASSES.items()
+                             if definition.get("attackBase")}
+CRAFT_OF_EXILE_BASE_OF_CLASS = {name: definition["craftOfExileBase"] for name, definition in ITEM_CLASSES.items()
+                                if "craftOfExileBase" in definition}
+# The weapon kinds that take both hands.
+TWO_HANDED_KINDS = {definition["kind"] for definition in ITEM_CLASSES.values() if definition.get("hands") == 2}
+# poewiki's spelling of a class -> ours ("Two-Handed Sword" -> "Two Hand Sword").
+CLASS_OF_WIKI_NAME = {definition["wikiName"]: name for name, definition in ITEM_CLASSES.items() if "wikiName" in definition}
+# poe.ninja's inventory ids -> the slot's name in the Crafting tab's popular build targets.
+TARGETS_LABEL_OF_NINJA_SLOT = {ninja: slot["targetsLabel"] for slot in SLOTS.values() if "targetsLabel" in slot
+                               for ninja in slot["ninja"]}
+
+# The five damage types in the game's order ("physical" .. "chaos"), and their words in item text ("Physical" ..).
+DAMAGE_TYPES = list(DAMAGE_TYPE_DEFINITIONS)
+DAMAGE_TYPE_LABELS = [definition["label"] for definition in DAMAGE_TYPE_DEFINITIONS.values()]
+# The elements (fire, cold, lightning) and their words.
+ELEMENTS = DAMAGE_TYPE_GROUPS["elemental"]
+ELEMENT_LABELS = [DAMAGE_TYPE_DEFINITIONS[element]["label"] for element in ELEMENTS]
+# Every damage type tag of the vocabulary: the types and the groups ("elemental", "nonChaos").
+DAMAGE_TYPE_TAGS = set(DAMAGE_TYPES) | set(DAMAGE_TYPE_GROUPS)
+# Regular expression alternations of the types, for patterns over stat ids and item text: "physical|fire|..." and
+# "Physical|Fire|...".
+DAMAGE_TYPE_PATTERN = "|".join(DAMAGE_TYPES)
+DAMAGE_TYPE_LABEL_PATTERN = "|".join(DAMAGE_TYPE_LABELS)

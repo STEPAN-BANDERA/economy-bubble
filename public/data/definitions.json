@@ -1,0 +1,60 @@
+{
+  "about": "The game's item classes, damage types and gear slots, written once. Python reads them through scripts/definitions.py, the pages through public/definitions.js; every list of classes, weapon kinds or slots elsewhere is derived from these. itemClasses keeps the order of poewiki's base item query (its cache key). slot: the equipment slot a unique of the class takes. tag: the vocabulary's weapon tag (a skill's weapon rule, a line 'with Swords'). kind: the generator's weapon kind (a two-handed sword is a kind of its own). hands: 2 for two-handed weapons. attackBase: an attack build's weapon is crafted on the class (craftOfExileBase: its base id in Craft of Exile's data). wikiName: poewiki's spelling where it differs. damageTypes: the five damage types in the game's order, with their word in item text; damageTypeGroups: the tags that stand for several of them. conversionStep: the order damage converts in (physical, lightning, cold, fire, chaos; damage only converts to a later type). Slots: words on the build cards; pob, Path of Building's slot names; ninja, poe.ninja's inventory ids; targetsLabel, the slot's name in the Crafting tab's popular build targets.",
+  "itemClasses": {
+    "Ring": { "slot": "ring" },
+    "Amulet": { "slot": "amulet" },
+    "Belt": { "slot": "belt" },
+    "Quiver": { "slot": "offhand" },
+    "Shield": { "slot": "offhand", "armour": true, "tag": "shield" },
+    "Body Armour": { "slot": "body", "armour": true },
+    "Helmet": { "slot": "helmet", "armour": true },
+    "Gloves": { "slot": "gloves", "armour": true },
+    "Boots": { "slot": "boots", "armour": true },
+    "Wand": { "slot": "weapon", "tag": "wand", "kind": "wand", "hands": 1, "attackBase": true, "craftOfExileBase": 18 },
+    "Rune Dagger": { "slot": "weapon", "tag": "dagger", "kind": "dagger", "hands": 1 },
+    "Sceptre": { "slot": "weapon", "tag": "mace", "kind": "mace", "hands": 1 },
+    "Staff": { "slot": "weapon", "tag": "staff", "kind": "staff", "hands": 2, "attackBase": true, "craftOfExileBase": 21 },
+    "Warstaff": { "slot": "weapon", "tag": "staff", "kind": "staff", "hands": 2 },
+    "One Hand Sword": { "slot": "weapon", "tag": "sword", "kind": "sword", "hands": 1, "attackBase": true, "craftOfExileBase": 13, "wikiName": "One-Handed Sword" },
+    "Thrusting One Hand Sword": { "slot": "weapon", "tag": "sword", "kind": "sword", "hands": 1, "attackBase": true, "craftOfExileBase": 14, "wikiName": "Thrusting One-Handed Sword" },
+    "One Hand Axe": { "slot": "weapon", "tag": "axe", "kind": "axe", "hands": 1, "attackBase": true, "craftOfExileBase": 15, "wikiName": "One-Handed Axe" },
+    "One Hand Mace": { "slot": "weapon", "tag": "mace", "kind": "mace", "hands": 1, "attackBase": true, "craftOfExileBase": 16, "wikiName": "One-Handed Mace" },
+    "Claw": { "slot": "weapon", "tag": "claw", "kind": "claw", "hands": 1, "attackBase": true, "craftOfExileBase": 11 },
+    "Dagger": { "slot": "weapon", "tag": "dagger", "kind": "dagger", "hands": 1, "attackBase": true, "craftOfExileBase": 12 },
+    "Bow": { "slot": "weapon", "tag": "bow", "kind": "bow", "hands": 2, "attackBase": true, "craftOfExileBase": 20 },
+    "Two Hand Sword": { "slot": "weapon", "tag": "sword", "kind": "twoHandSword", "hands": 2, "attackBase": true, "craftOfExileBase": 22, "wikiName": "Two-Handed Sword" },
+    "Two Hand Axe": { "slot": "weapon", "tag": "axe", "kind": "twoHandAxe", "hands": 2, "attackBase": true, "craftOfExileBase": 24, "wikiName": "Two-Handed Axe" },
+    "Two Hand Mace": { "slot": "weapon", "tag": "mace", "kind": "twoHandMace", "hands": 2, "attackBase": true, "craftOfExileBase": 23, "wikiName": "Two-Handed Mace" },
+    "Jewel": { "slot": "jewel" },
+    "Abyss Jewel": { "slot": "jewel" },
+    "Utility Flask": { "slot": "flask" },
+    "Life Flask": { "slot": "flask" },
+    "Mana Flask": { "slot": "flask" },
+    "Hybrid Flask": { "slot": "flask" }
+  },
+  "damageTypes": {
+    "physical": { "label": "Physical", "conversionStep": 1 },
+    "fire": { "label": "Fire", "conversionStep": 4 },
+    "cold": { "label": "Cold", "conversionStep": 3 },
+    "lightning": { "label": "Lightning", "conversionStep": 2 },
+    "chaos": { "label": "Chaos", "conversionStep": 5 }
+  },
+  "damageTypeGroups": {
+    "elemental": ["fire", "cold", "lightning"],
+    "nonChaos": ["physical", "fire", "cold", "lightning"]
+  },
+  "slots": {
+    "body": { "words": "Body armour", "armour": true, "rare": true, "pob": ["Body Armour"], "ninja": ["BodyArmour"], "targetsLabel": "Body Armour" },
+    "helmet": { "words": "Helmet", "armour": true, "rare": true, "pob": ["Helmet"], "ninja": ["Helm"], "targetsLabel": "Helmet" },
+    "gloves": { "words": "Gloves", "armour": true, "rare": true, "pob": ["Gloves"], "ninja": ["Gloves"], "targetsLabel": "Gloves" },
+    "boots": { "words": "Boots", "armour": true, "rare": true, "pob": ["Boots"], "ninja": ["Boots"], "targetsLabel": "Boots" },
+    "belt": { "words": "Belt", "rare": true, "pob": ["Belt"], "ninja": ["Belt"], "targetsLabel": "Belt" },
+    "amulet": { "words": "Amulet", "rare": true, "pob": ["Amulet"], "ninja": ["Amulet"], "targetsLabel": "Amulet" },
+    "ring": { "words": "Ring", "rare": true, "pob": ["Ring 1", "Ring 2", "Ring 3"], "ninja": ["Ring", "Ring2"], "targetsLabel": "Ring" },
+    "offhand": { "words": "Off hand", "rare": true, "pob": ["Weapon 2"], "ninja": ["Offhand", "Offhand2"], "targetsLabel": "Off-hand" },
+    "quiver": { "words": "Quiver", "rare": true, "pob": ["Weapon 2"], "ninja": [] },
+    "weapon": { "words": "Weapon", "rare": true, "pob": ["Weapon 1"], "ninja": ["Weapon", "Weapon2"], "targetsLabel": "Weapon" },
+    "jewel": { "pob": [], "ninja": [] },
+    "flask": { "pob": ["Flask 1", "Flask 2", "Flask 3", "Flask 4", "Flask 5"], "ninja": [] }
+  }
+}
