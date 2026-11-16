@@ -1,0 +1,21 @@
+/*
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+/*.js
+  Cache-Control: no-cache, must-revalidate
+
+/*.css
+  Cache-Control: no-cache, must-revalidate
+
+/data/*
+  Cache-Control: public, max-age=3600
+
+# definitions.js reads this file as it loads, so an hour-old copy beside a new script would break the page.
+/data/definitions.json
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

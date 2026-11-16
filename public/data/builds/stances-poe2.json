@@ -1,0 +1,235 @@
+{
+  "game": "poe2",
+  "patch": "1.0.0",
+  "read": "2026-12-21",
+  "about": "The Duelist's Ready, Sand and Blood Stances in Path of Exile 2 and everything that enters them or stands in for them. Written by hand, shown by the Build maker (PoE 2); docs/poe2-stances.md explains it. Stat text is quoted from poe2db.tw, each entry with its page.",
+  "rules": [
+    {
+      "name": "Ready Stance",
+      "text": "Channel to maintain a readied stance that causes many Sword Skills to have stronger effects. Most Skills end Ready Stance when used, but Warcries and Marks can be used while maintaining Ready Stance.",
+      "source": "https://poe2db.tw/us/Ready_Stance"
+    },
+    {
+      "name": "Blood and Sand Stance",
+      "text": "Blood and Sand Stance function identically to, and count as, Ready Stance. A Skill which could benefit from Blood or Sand Stance will only benefit from a single stance unless Dual Wielding. If multiple stances could be chosen when not Dual Wielding, Weapon Set 1 will prioritise Blood, and Weapon Set 2 will prioritise Sand.",
+      "source": "https://poe2db.tw/us/Ready_Stance"
+    },
+    {
+      "name": "Sand-Ingrained",
+      "text": "If you are not in Sand Stance, Skills that have extra effects when used in Sand Stance will Consume Sand-Ingrained to behave as if you were.",
+      "source": "https://poe2db.tw/us/Sand-Ingrained"
+    },
+    {
+      "name": "Blood-Soaked",
+      "text": "If you are not in Blood Stance, Skills that have extra effects when used in Blood Stance will Consume Blood-Soaked to behave as if you were.",
+      "source": "https://poe2db.tw/us/Blood-Soaked"
+    },
+    {
+      "name": "Parried",
+      "text": "Parried enemies take 50% more Attack damage; the debuff lasts 2 seconds.",
+      "source": "https://poe2db.tw/us/Greentusk",
+      "notes": "Figures as poe2db shows them; one guide says passives raise it to 83%, unchecked."
+    }
+  ],
+  "entries": [
+    {
+      "name": "Sand Scour",
+      "kind": "skill",
+      "gives": ["ready", "sand"],
+      "needs": "a Heavy Stun, or a Frenzy Charge to consume",
+      "text": "Hold to enter Ready Stance after use, or Sand Stance instead if an enemy was Heavy Stunned or a Frenzy Charge was Consumed. Blind enemies on Hit.",
+      "source": "https://poe2db.tw/us/Sand_Scour"
+    },
+    {
+      "name": "Bloodied Blade",
+      "kind": "skill",
+      "gives": ["ready", "blood"],
+      "needs": "a Parried enemy, or a Frenzy Charge to expend",
+      "text": "Holding the skill places you in Ready Stance, or Blood Stance if it Consumed Parried or expended a Frenzy Charge. Hitting a Parried target Consumes the Debuff to cause an explosion of gore that inflicts Bleeding.",
+      "source": "https://poe2db.tw/us/Bloodied_Blade",
+      "notes": "Cannot apply Parried itself."
+    },
+    {
+      "name": "Gladiator's Prowess",
+      "kind": "skill",
+      "gives": ["ready", "blood", "sand"],
+      "needs": "dual swords; Parried enemy (blood) and a Primed-for-Stun enemy (sand), or a Frenzy Charge for both",
+      "text": "Gain Blood Stance if you caused a blood explosion and Sand Stance if you Heavy Stunned an enemy with this Skill. Hitting an enemy that is Primed for Stun will Heavy Stun them. A consumed Frenzy Charge gives blood explosions on hit and sand disks on use.",
+      "source": "https://poe2db.tw/us/Gladiators_Prowess",
+      "notes": "The only skill that gives both stances; with a Frenzy Charge it needs no Parry at all (the Frenzy line was read from a summary of the page, check in game)."
+    },
+    {
+      "name": "Engage",
+      "kind": "skill",
+      "gives": ["frenzy"],
+      "needs": "a Parried enemy",
+      "text": "Hitting an enemy that has been Parried Consumes the Debuff to cause an explosion around them.",
+      "source": "https://poe2db.tw/us/Engage",
+      "notes": "Cannot apply Parried itself; Greentusk in the off hand makes it. 1 Frenzy Charge in the 1.0 data, 2 in the preview tooltip (guides-factory.com)."
+    },
+    {
+      "name": "Parry",
+      "kind": "skill",
+      "gives": ["parried"],
+      "needs": "a buckler, or a weapon that grants it (Greentusk, Elysium, Flourished Longsword)",
+      "text": "Using this Skill in Ready Stance causes you to dash to the target before Parrying them.",
+      "source": "https://poe2db.tw/us/Ready_Stance"
+    },
+    {
+      "name": "Sand and Death",
+      "kind": "support",
+      "gives": ["sand-ingrained"],
+      "needs": "a Blinded enemy killed by a Hit of the supported melee skill; the Blind must come from elsewhere",
+      "text": "Grants Sand-Ingrained on Killing a Blinded enemy with a Hit from supported Skills. Supported Skills cannot inflict Blind.",
+      "source": "https://poe2db.tw/us/Sand_and_Death",
+      "notes": "Tier 4, Dex, Melee Attack skills that Hit. Herald of Blood has no Melee tag, so it can't hold it; explosion kills are not Hits from the supported skill."
+    },
+    {
+      "name": "Blood Reave",
+      "kind": "support",
+      "gives": ["blood-soaked"],
+      "needs": "a Bleeding enemy killed by the supported skill; the Bleeding must come from elsewhere",
+      "text": "Supported skills gain Blood-Soaked when they kill a Bleeding target but cannot inflict Bleeding.",
+      "source": "https://poe2db.tw/us/Blood_Reave",
+      "notes": "Tier 4, 120% cost. Text paraphrased from the page's description line."
+    },
+    {
+      "name": "Elysium",
+      "kind": "unique",
+      "slot": "one hand sword (Sickle Sword, level 27)",
+      "gives": ["sand-ingrained", "parried"],
+      "needs": "using any skill from Ready Stance",
+      "text": "Gain Sand-Ingrained after using a Skill from Ready Stance. Grants Parry and Level 8 Siege of Sands.",
+      "source": "https://poe2db.tw/us/Elysium"
+    },
+    {
+      "name": "Edge of Confluence",
+      "kind": "unique",
+      "slot": "two hand sword (Arced Blade, level 27)",
+      "gives": ["sand-ingrained"],
+      "needs": "50 Wind Blades inflicted, in total",
+      "text": "Hits from your Sand Disks inflict 1 Wind Blades. Hits which inflict Wind Blades on Unique targets inflict +1 Wind Blades. Gain Sand-Ingrained after inflicting a total of 50 Wind Blades.",
+      "source": "https://poe2db.tw/us/Edge_of_Confluence",
+      "notes": "Self-feeding once sand disks fly: disks inflict Wind Blades, 50 Wind Blades give the next sand-stance use."
+    },
+    {
+      "name": "Hiltless",
+      "kind": "unique",
+      "slot": "two hand sword (Arced Blade)",
+      "gives": ["blood-soaked"],
+      "needs": "nothing; costs 8% of maximum Life per Attack",
+      "text": "You are Blood-Soaked. Take Physical Damage equal to 8% of your maximum Life when you use an Attack.",
+      "source": "https://poe2db.tw/us/Hiltless",
+      "notes": "Reads as permanent Blood-Soaked: every blood-stance effect without entering the stance. Whether it stays after being consumed is not stated; check in game."
+    },
+    {
+      "name": "Feasting Blade",
+      "kind": "skill",
+      "gives": ["blood-soaked"],
+      "needs": "Blood Tithe from Leech (8000 at level 20)",
+      "text": "Gain Blood Tithe instead of recovering life from Leech. Blood Harvest: You are Blood-Soaked and your Strike skills are Vampirically Boosted, for 10 seconds.",
+      "source": "https://poe2db.tw/us/Feasting_Blade"
+    },
+    {
+      "name": "Vestige of Darkness",
+      "kind": "unique",
+      "slot": "helmet (Tenebrous Crown, level 65)",
+      "gives": ["blind"],
+      "needs": "nothing",
+      "text": "Enemies in your Presence are Blinded. The Bodach haunts your Presence.",
+      "source": "https://poe2db.tw/us/Vestige_of_Darkness",
+      "notes": "Blinds everything nearby at any life, so every kill by a Sand and Death skill gives Sand-Ingrained. The Bodach's own kills are not Hits from your skill."
+    },
+    {
+      "name": "Surprise Attack",
+      "kind": "support",
+      "gives": ["blind"],
+      "needs": "an enemy on full life",
+      "text": "Supports any Skill that Hits, causing it to Blind on Hit against targets on full life.",
+      "source": "https://poe2db.tw/us/Surprise_Attack",
+      "notes": "Was Blind I. Can support Herald of Blood: its explosions then Blind the full-life enemies around a kill, ready for a Sand and Death skill. Not in the same skill as Sand and Death, which can't Blind."
+    },
+    {
+      "name": "Herald of Blood",
+      "kind": "skill",
+      "gives": ["bleed-explosion"],
+      "needs": "30 Spirit; a kill on an enemy with Blood Loss",
+      "text": "Killing an enemy with Blood Loss will cause a bloody explosion that deals Physical Attack damage to surrounding enemies.",
+      "source": "https://poe2db.tw/us/Herald_of_Blood"
+    },
+    {
+      "name": "Greentusk",
+      "kind": "unique",
+      "slot": "one hand sword (Sanctuary Sword, level 10)",
+      "gives": ["parried"],
+      "needs": "Engage",
+      "text": "Engage applies Parried on Hit while in Off-hand. Hits do not remove the Parried Debuff while in your Main Hand. All Hits count as Consuming the Parried Debuff while in your Main Hand. Parried Debuff lasts for an additional +1 second. Grants Parry.",
+      "source": "https://poe2db.tw/us/Greentusk"
+    },
+    {
+      "name": "Defensive Styles",
+      "kind": "ascendancy",
+      "ascendancy": "Master at Arms",
+      "gives": ["frenzy"],
+      "needs": "being hit",
+      "text": "Deflect Hits you take if you haven't Deflected Recently. Deflecting grants a Frenzy Charge if you haven't Deflected Recently.",
+      "source": "https://poe2db.tw/us/Defensive_Styles",
+      "notes": "The only Frenzy source found that needs no button; at most one charge each 'Recently' (4 seconds)."
+    },
+    {
+      "name": "Formative Years",
+      "kind": "ascendancy",
+      "ascendancy": "Master at Arms",
+      "gives": ["sand-disk"],
+      "needs": "a Heavy Stun",
+      "text": "Trigger Sand of the Dunes (sand disks) on Heavy Stunning an enemy.",
+      "source": "https://poe2db.tw/us/Master_at_Arms",
+      "notes": "Paraphrased from the stat id; not a stance, but the sand payoff without one."
+    },
+    {
+      "name": "Manifold Master",
+      "kind": "ascendancy",
+      "ascendancy": "Master at Arms",
+      "gives": ["weapon-set"],
+      "text": "Gain an additional Weapon Set.",
+      "source": "https://poe2db.tw/us/Master_at_Arms"
+    },
+    {
+      "name": "Champion of Sarn",
+      "kind": "notable",
+      "gives": ["buff"],
+      "needs": "entering Sand Stance (Sand-Ingrained is not entering it)",
+      "text": "Gain Champion of Sarn for 8 seconds when you enter a Sand Stance: 10% increased Skill Speed, 30% increased Evasion Rating.",
+      "source": "https://poe2db.tw/us/Champion_of_Sarn"
+    },
+    {
+      "name": "Champion of Theopolis",
+      "kind": "notable",
+      "gives": ["buff"],
+      "needs": "entering Blood Stance (Blood-Soaked is not entering it)",
+      "text": "Gain Champion of Theopolis for 8 seconds when you enter a Blood Stance: Bleeding deals damage 10% faster, 30% increased Armour. With both: Master of the Arena for 20 seconds.",
+      "source": "https://poe2db.tw/us/Champion_of_Theopolis"
+    },
+    {
+      "name": "Runeforged Soaring Targe",
+      "kind": "unique",
+      "slot": "shield",
+      "gives": ["ready"],
+      "text": "Maintain Ready Stance when you Parry.",
+      "source": "https://poe2db.tw/us/Ready_Stance"
+    },
+    {
+      "name": "Spirit of Daresso",
+      "kind": "notable",
+      "gives": ["echo"],
+      "text": "Sword Skills used from Ready Stance have 20% chance to be Echoed.",
+      "source": "https://poe2db.tw/us/Ready_Stance"
+    }
+  ],
+  "stanceSkills": {
+    "source": "https://poe2db.tw/us/Ready_Stance",
+    "ready": ["Sword Slash", "Parry", "Perforate", "Charged Slash", "Haemorrhage", "Seething Metal", "Tear Through Reality", "Earthrend"],
+    "bloodOrSand": ["Sword Slash", "Blade Plunge", "Cyclone", "Arctic Cyclone", "Perforate", "Worldcutter"],
+    "keepsReady": ["Rending Dash", "Warcries", "Marks"]
+  }
+}
