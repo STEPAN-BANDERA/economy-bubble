@@ -1,0 +1,165 @@
+# What the page does
+
+*Part of the [project docs](README.md); the [main README](../README.md) covers building, running and maintaining the project.*
+
+The tabs sit in three folders, with the open folder's tabs in a row below: **Economy** (everything below except Crafting
+and the Guide), **Crafting** (main and Ruthless) and **Settings / Guide** (the Guide; there's no settings page yet).
+Visitors start on Economy. A folder reopens the tab last used in it, and a link like `#craft` opens the right folder.
+
+- **Top picks:** the biggest earners in the newest hour ("quick") and gaps that held all day ("steady").
+- **Flips:** the same item priced differently against two currencies (for example Chaos and Divine).
+  Buy on the cheap side, sell on the dear side, convert back. Each one shows how long the gap held and the gold cost.
+- **Routes:** loops through several markets that end with more than they started (Chaos → Alteration →
+  Divine → Essence → Chaos). Every step is checked against demand: what actually traded that hour, and the
+  buyers' stock that stayed on offer all hour (the hour's lowest stock). You're assumed to win only a share of
+  that (25% by default). A route is only as big as its tightest step. Prices are the hour's average fills
+  minus a safety margin per step, except in a wide step (the hour's low and high more than 50% apart), which is
+  counted at its typical low because its average says little about any one fill. There's also a worst-case
+  return at the hour's worst believable ratios: a lowest or highest trade more than 50% off the hour's average
+  (one Divine sold for 1 Chaos) is a mistake, replaced by the other end mirrored around the average, and the
+  worst case shows "–" when both ends are. Then a whole-unit plan. Steps with no buyers waiting are dropped, which removes fake prices from account transfers.
+- **Recipes:** fixed upgrades such as 3 essences or oils → 1 of the next tier, runes and liquid emotions in
+  PoE 2, and shard and splinter stacks.
+- **Open maths:** every column with a "?" explains its formula. **Formulas** lets you change the coefficients
+  everything uses: median vs VWAP prices, the safety margin, your share of demand, the value of gold, score
+  weights and thresholds. Three presets set the safety margin and share in one click (`PRESETS` in
+  `public/formulas.js`): Optimized (the defaults, 3% and 25%), Instant sell (take the orders already there: 5%
+  and 50%) and Patient (place your own orders and wait: 1% and 10%); the Lab's margin and share fields follow
+  them. The page recomputes live, and values are saved in your browser. Detail panels show
+  the arithmetic with the real numbers filled in. The **Lab** tab has free calculators (flip, route, score,
+  price ↔ in-game ratio) for any values you type. All coefficients live in `DEFAULTS` in `public/model.js`;
+  the formula texts are in `public/formulas.js`.
+- **Prices**, **Spreads** (buy low and sell high in one pair) and **Odd trades** (fat fingers, bait fills,
+  and account-to-account transfers through dead markets).
+- **Crafting** (PoE 1): step-by-step plans to craft the rare items worn by the most played builds on
+  poe.ninja, or any base and mods you pick. Each plan is ranked by expected cost at the exchange's prices
+  and covers chaos and alteration spam, augment/regal with a beast imprint, essences, fossils, Veiled
+  Chaos and Veiled Exalted Orbs, Eldritch Chaos/Exalt/Annul with Embers, Ichors and Orb of Conflict,
+  recombinators, Orb of Dominance, Farric Wolf/Lynx Alpha, bench blockers, metamods and bench crafts.
+  "Any base" lists every explicit mod with its weight and per-roll chance, with a coloured tag for where it
+  comes from (base, essence, veiled, bench, fossil, influence, Eldritch); the list folds away (Hide/Show), and
+  the builder and popular builds plan only when you press **Start computing** (three or more mods take 10-20 seconds). Recombinator plans come with a recipe
+  card: what to make as each input item, then what comes out and what to do next. The **Workbench** applies
+  currencies one click at a time (predictable recombination included, at the success chance the game shows)
+  and has a simulator that checks the planner's odds over 20,000 rolls.
+- **Crafting (Ruthless)**: the same planner with Ruthless rules (no bench, no Harvest, no Veiled Chaos, essences
+  and fossils only on normal items, ...), Ruthless prices in Orbs of Alchemy and builds from poe.ninja's Ruthless
+  league. A plan costing 1,000+ Alchemy gets a warning to aim lower (a fractured base, fewer mods).
+- **Valdo's maps** (PoE 1): every Valdo's map poe.ninja lists, its asking price, the unique it rewards and that
+  unique's price, and the reward minus the map: positive means the map is worth buying to run, negative that it's
+  worth more sold. Search by map, reward or modifier (a map opens to show its modifiers), hide thinly listed maps, or
+  show only the cheapest map per reward. Under "All modifiers" (collapsible), every modifier on any map is listed with how many maps on screen
+  carry it, sorted by that count or A–Z; ✓ requires a modifier and ✕ excludes it (the same buttons sit in each map's
+  own modifier list). The rules are remembered, and until you change them "Players who Die in area are sent to the
+  Void" (one death loses the map and its reward) starts out excluded. Modifiers are grouped into our own categories
+  (`public/valdomods.js`: must finish to claim, can lose the map, slows you down, weakens your build, extra bosses,
+  tougher monsters, loot and experience, solo and portals, extra content; a line no pattern reads goes to "Other"), and
+  one ✕ excludes a whole category. A "Mods" column counts each map's modifiers. "Min reward" hides cheap or unpriced
+  rewards. "Foil premium ×" scales every reward by the viewer's own estimate, since poe.ninja merges foil and plain
+  copies. A price on 2 listings or fewer gets a "thin" badge, and a reward whose dearest variant is 5 or more times its
+  cheapest a "varies" badge. ↗ beside each map and reward opens its poe.ninja page (the proxy passes poe.ninja's
+  `detailsId` through for this), and "trade" searches the official trade site: the map by name, the reward as a foil
+  copy (the trade site's `uniquefoil` rarity). poe.ninja names the reward in the map's variant ("Foil Mageblood"). The reward
+  is priced as the ordinary unique, since poe.ninja doesn't list foil copies apart; a unique with rolled variants
+  (Mageblood's flasks, Voices' passives) as its busiest variant, with the range beneath; a unique listed by links as
+  its unlinked copy, by the Farming tab's rule ([farming.md](farming.md), "Items with many prices").
+- **Farming strategies** (PoE 1): how players farm for currency, each as a card showing the Atlas passives to take,
+  the scarabs and items to load, where to run, and what the drops are worth. The map mechanics (Essence, Strongbox,
+  Ritual, Abyss, Legion, Breach, Expedition, Delirium, Blight, Betrayal, Incursion, Beyond, Harvest, Delve,
+  Torment, Cartography) are joined by Pilfering for divination cards, Ritual with filled vessels, Einhar's red beasts,
+  regular, Catalysing and Inscription Ultimatum, deep Delve mining, Uber Lab, the Nightmare map uber fragment rush, and
+  uber boss kills. The last two pick a map or boss on the card, the most profitable until you choose.
+  **Sort** by profit per hour or per run, difficulty (easiest first, best earners first within a band), required
+  investment (lowest first, cheapest to keep running within a band), cost per run or name. Each card's largest figure
+  is the one it's sorted by, and sorting by name shows profit per hour. A **compact list** shows every strategy as one
+  row, with sortable columns and a click through to its card. **Prices come from three
+  places**, tagged per line: the exchange (actual trades, the **median of the last 24 hours**, so one odd trade in a thin
+  market can't swing a card), poe.ninja for what the exchange doesn't trade (uniques, beasts, Wombgifts, corpse items, Nightmare Maps; these are
+  listings, not sales, so what you sell is discounted, 15% by default and editable) and an editable estimate for what
+  neither prices (a Watcher's Eye, Inscribed Ultimatums). Your own number can replace any price but an exchange one.
+  Every quantity is an editable estimate saved in the browser. Cards say when their numbers are unmeasured ("Rough
+  numbers") and when an input has no price today (it would otherwise flatter the profit). Each drop the exchange lists
+  shows **your yield against its market**: "You farm 10.8k/h. Over the last 24h, 21k/h sold, worth 6.2 div/h". Those
+  volumes count resales too, so real demand is lower. When an hour's drops pass a quarter of what their market trades,
+  the card says what you'd make selling only that quarter, and you can sort by that figure; every other profit figure stays uncapped. Negative cards are
+  shown as such. A **league stage** menu (Day 1 to Month 3, in challenge leagues) re-prices every card from that day's
+  real exchange trades, fetched only when picked. poe.ninja has no history here, so its items and the estimates stay at
+  today's value in Divines and each card says how much of it that is; quantities and speed stay as you set them, though
+  they shift the most over a league. A market that traded in under a quarter of the day's hours gets no price, because a
+  median can't filter a wealth transfer through a dead market. The same menu replays **Mirage** and **Allflame**, the
+  previous leagues, with real prices on both sides: its exchange hours, and item prices from poe.ninja's daily dumps. Prices that
+  only made sense under old rules are left out and say why (Vivid Vulture, whose craft was removed in 3.29).
+- **Castle war** (PoE 2, its own folder): the Conquerors of Wraeclast war from GGG's endgame castle API, for
+  Softcore, Hardcore, SSF and HC SSF (its own buttons; the Realm and League menus don't apply). A bar and a card per
+  faction show its castles and share, commanders, average relative strength, castles on the front (bordering
+  another faction's) and those taken in the last day, and the account holding the most. The map places each castle
+  on its Atlas block with its links: a link to another faction is a dashed front line, the circle grows with the
+  logarithm of its commanders, a dashed ring marks a capture in the last 6 hours and "!" a flag (Blood Moon, under
+  attack). Colour by faction, strength or how recently it was taken. Clicking a castle (on the map or in the table)
+  shows its holder, capture time, strength, commanders, flags and neighbours. Below: accounts by castles held, and
+  every castle, searchable by account, faction or index. The API has no history, so the browser keeps who held each
+  castle at the last look (local storage) and lists what changed hands since; refreshed every five minutes while
+  the tab is open.
+  **War room** (`public/castlewar.js`): "I fight for" picks a faction (remembered). A table ranks the factions for
+  joining: fewest castles first (the guides agree a faction with more castles has harder sieges), with its soft
+  targets (enemy castles on its border under 25% garrison), its own castles about to fall, captures in the last day,
+  and its signet and bloodvial prices. With a faction picked: **Where to attack** ranks the enemy castles touching
+  its border, softest first (garrison, then hours until empty, then how many of its castles surround it), with Mark
+  of Silas's price; **What to hold** lists its border castles, emptiest first. The garrison's drain is measured from
+  GGG's five-minute updates while the tab is open, and against the previous visit's snapshot (which keeps
+  strengths), per castle while its holder stays the same. A castle not measured yet is predicted by the rule GGG's
+  data follows exactly: 1% of the garrison an hour per enemy neighbour, less 0.5% an hour of recovery (two Softcore
+  copies ten minutes apart, December 2026), marked "est". Once 8 castles are measured in the browser it fits the two
+  numbers again, so a patch that changes them shows up. "Empty in" is the garrison left over that drain. The map gets a "Your war" colouring: your castles, and
+  enemy castles on your border brighter the softer they are. **War economy** prices the league's exchange items in
+  Exalted through the Economy API (Mark of Silas, the three faction signets and bloodvials, Bloodvial of Sevira, the
+  reforging materials), when the Realm and League menus show the castle league; otherwise a button switches them.
+  Why strength reads as the garrison left: on GGG's data it falls with each enemy neighbour (Softcore, average 0.98
+  with none, 0.76 with one, 0.39 with three) and hardly with time since capture.
+- **Field battles** (PoE 2, in the Castle war folder): for the league's army battles. **Paste a screenshot** (Ctrl+V, drop or
+  choose a file) of the mission window or the army window, and the cards are read from it: which troop, how many, and
+  where the enemy's stand. The cards are shown beside their pictures to check, doubtful ones marked, and nothing is
+  filled in before **Use these cards**. Veterans (the gold chevron) stay a stack of their own, as in the game; the search may field
+  them beside the regulars. Where the window prints the Power, the cards' sum is compared with it. The
+  picture is read in the browser and sent nowhere. The battlefield's round icons aren't read. Or copy the enemy's cards from the
+  mission window (two rows of two to four cards, each a troop and how many); picking a campaign battle lists its
+  troops first and, for Threatened Village and Bandit Caravan, fills in the cards a screenshot shows. **Your troops
+  against these cards** says what each of your troops is good and weak against and which rule makes it so; **What to
+  bring** names the best answers to each enemy card for the front and the back row, from the faction you pick.
+  **Best layout of my troops** searches the layouts of the troops you entered; **Suggest an army** does the same over
+  every troop in the faction, with at most the enemy's Power. Any layout can be edited by hand, and the estimate
+  follows. **Siege engine** keeps a centre place of your back row free for the catapult, as sieges do (seven places for
+  troops on a four-wide field). By a player's report it can't be destroyed and only shoots the gate, so the estimate
+  leaves it out and guarding it earns a layout nothing. The front place before it is still always used: the search puts
+  there whichever of your troops serves the battle best. Other places can stay empty when the estimate loses less Power that
+  way; **Force fill all slots** (off by default, remembered) makes both searches use every place while there is a troop for it. Entries stay in the browser (local storage). **Save or load as text** turns your army into lines such
+  as "44 Ezomyte Soldier" to copy, keep, share or paste on another device; you can also type an army there.
+  **Attack these yourself first** names the enemy card where the player's own damage helps most: the same damage (10% of
+  the enemy's life) is tried on each card in turn. Healers and troops that raise the dead are named besides, because their
+  effect has no published size.
+  Matchups are the game's own rules. The battle is our estimate: GGG publishes no attack speeds, ranges or targeting,
+  so every troop attacks equally fast, goes for the nearest card it can reach and fights as a whole card at once,
+  which flatters swarms. The player isn't in it, nor the boss, who waits behind the gates; effects without a published size (leech,
+  healing, corpses) aren't counted, and Daze is counted low. Use it to compare layouts, not to predict losses.
+- **Legendary league-end flip:** opens behind a warning ("Danger, generational wealth ahead"), shown until the
+  visitor proceeds once (saved in the browser; backing out keeps it). It compares the
+  chosen challenge league with the permanent league its characters move to when it ends (Standard, or
+  Hardcore, Ruthless, Hardcore Ruthless; `permanentLeagueOf` in `model.js`) over the last 24 hours, in a carry
+  currency you pick. Each item's × is what 1 unit of that currency spent on it here is worth there, after the
+  safety margin on both trades (`leagueEndRows`). The suggested luggage fills the wealth you want to move, best ×
+  first, each item capped at your share of a few days of its trade on both sides (`luggagePlan`); the rest stays
+  in the carry currency. The list folds away (click its heading; remembered). Prices are the past day's, not a forecast: a league's prices sink near its end, and
+  everyone's luggage lands in the permanent league at once.
+- **Ruthless and private leagues:** a Ruthless league (or a private league trading mostly in Alchemy) is priced
+  in Orbs of Alchemy everywhere, with lower default volume filters. Type a private league's name or PL number
+  into "Private league": the page looks back up to a week for its trades and widens the window to reach them.
+- Click any row for a chart of the last 24 hours, the exact in-game ratios, and a whole-unit trade calculator
+  you can fill with live ratios.
+- Stars, "New" badges, and an auto-update that pulls each hour as soon as GGG publishes it, with sound (off
+  by default), on-screen and desktop alerts for new picks.
+
+By default the page loads only the newest hour, a single request. History is fetched only when something
+needs it: opening a row, the steady picks, odd trades, or a longer window.
+
+All the maths runs in the browser. The only server-side pieces are two tiny Cloudflare Pages Functions that proxy
+the exchange API and poe.ninja's item prices, because neither sends CORS headers. They fit the free plan.
