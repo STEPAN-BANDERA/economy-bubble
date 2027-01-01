@@ -1,0 +1,316 @@
+{
+"league": "Covens",
+"takenAt": "2027-01-01T07:09:57Z",
+"unit": "Chaos Orbs per item, as listed on poe.ninja at that time",
+"source": "poe.ninja economy API, https://poe.ninja/economy",
+"items": {
+"Amanamu's Gaze": {
+"chaos": 62.1,
+"listings": 1258
+},
+"Ancient Wombgift": {
+"chaos": 6.8,
+"listings": 6892
+},
+"Ashes of the Stars": {
+"chaos": 22.0,
+"listings": 2151
+},
+"Betrayal's Sting": {
+"chaos": 15.0,
+"listings": 2366
+},
+"Black Mórrigan": {
+"chaos": 129.0,
+"listings": 870
+},
+"Bonemeld": {
+"chaos": 5.0,
+"listings": 966
+},
+"Bound By Destiny": {
+"chaos": 10.0,
+"listings": 20966
+},
+"Brutal Restraint": {
+"chaos": 20.0,
+"listings": 154005
+},
+"Bubonic Trail": {
+"chaos": 590.4,
+"listings": 273
+},
+"Coiling Whisper": {
+"chaos": 169.0,
+"listings": 157
+},
+"Corpse items": {
+"chaos": 1.97,
+"listings": 20756
+},
+"Craicic Croaker": {
+"chaos": 196.8,
+"listings": 5278
+},
+"Crown of the Inward Eye": {
+"chaos": 24.8,
+"listings": 341
+},
+"Crystallised Omniscience": {
+"chaos": 25.0,
+"listings": 262
+},
+"Dawnbreaker": {
+"chaos": 4.0,
+"listings": 6774
+},
+"Echoes of Creation": {
+"chaos": 40.0,
+"listings": 264
+},
+"Elegant Hubris": {
+"chaos": 50.0,
+"listings": 156791
+},
+"Emperor's Cunning": {
+"chaos": 3779,
+"listings": 12
+},
+"Emperor's Mastery": {
+"chaos": 43139,
+"listings": 22
+},
+"Emperor's Might": {
+"chaos": 14858,
+"listings": 20
+},
+"Emperor's Wit": {
+"chaos": 1811,
+"listings": 22
+},
+"Enmity's Embrace": {
+"chaos": 1378,
+"listings": 203
+},
+"Farric Tiger Alpha": {
+"chaos": 10.0,
+"listings": 462
+},
+"Fenumal Plagued Arachnid": {
+"chaos": 186.0,
+"listings": 471
+},
+"Festering Resentment": {
+"chaos": 1968,
+"listings": 156
+},
+"Forbidden Flame": {
+"chaos": 1499.8,
+"listings": 8005
+},
+"Forbidden Flesh": {
+"chaos": 1306.87,
+"listings": 7266
+},
+"Glorious Vanity": {
+"chaos": 20.0,
+"listings": 164810
+},
+"Hands of the High Templar": {
+"chaos": 20.0,
+"listings": 341
+},
+"Hateforge": {
+"chaos": 1574,
+"listings": 48
+},
+"Kurgal's Gaze": {
+"chaos": 6.2,
+"listings": 762
+},
+"Lavish Wombgift": {
+"chaos": 1.0,
+"listings": 5462
+},
+"Legacy of the Rose": {
+"chaos": 54.0,
+"listings": 326
+},
+"Lethal Pride": {
+"chaos": 50.0,
+"listings": 154098
+},
+"Mahuxotl's Machination": {
+"chaos": 984.0,
+"listings": 95
+},
+"Malachai's Mark": {
+"chaos": 49.0,
+"listings": 217
+},
+"Manastorm": {
+"chaos": 74.2,
+"listings": 616
+},
+"Melding of the Flesh": {
+"chaos": 1378,
+"listings": 372
+},
+"Militant Faith": {
+"chaos": 24.5,
+"listings": 139138
+},
+"Mysterious Wombgift": {
+"chaos": 2.0,
+"listings": 3275
+},
+"Nightmare Map": {
+"chaos": 40.0,
+"listings": 33678
+},
+"Nimis": {
+"chaos": 28536,
+"listings": 123
+},
+"Oriath's End": {
+"chaos": 299.6,
+"listings": 1565
+},
+"Primal Crushclaw": {
+"chaos": 4.0,
+"listings": 380
+},
+"Progenesis": {
+"chaos": 24836,
+"listings": 80
+},
+"Provisioning Wombgift": {
+"chaos": 0.31,
+"listings": 24685
+},
+"Ravenous Passion": {
+"chaos": 5.0,
+"listings": 519
+},
+"Servant of Decay": {
+"chaos": 14.0,
+"listings": 784
+},
+"Seven Teachings": {
+"chaos": 12.0,
+"listings": 2265
+},
+"Shaper's Touch": {
+"chaos": 112.2,
+"listings": 548
+},
+"Shroud of the Lightless": {
+"chaos": 4920,
+"listings": 12
+},
+"Starcaller": {
+"chaos": 40.0,
+"listings": 230
+},
+"Starforge": {
+"chaos": 590.4,
+"listings": 65
+},
+"Tecrod's Gaze": {
+"chaos": 30.0,
+"listings": 706
+},
+"The Annihilating Light": {
+"chaos": 3.6,
+"listings": 259
+},
+"The Arkhon's Tools": {
+"chaos": 12.0,
+"listings": 2283
+},
+"The Dark Monarch": {
+"chaos": 15.0,
+"listings": 2519
+},
+"The Dark Seer": {
+"chaos": 196.8,
+"listings": 367
+},
+"The Eternity Shroud": {
+"chaos": 16.0,
+"listings": 128
+},
+"The Golden Charlatan": {
+"chaos": 13619,
+"listings": 25
+},
+"The Hallowed Monarch": {
+"chaos": 19.0,
+"listings": 797
+},
+"The Saviour": {
+"chaos": 590.4,
+"listings": 93
+},
+"Thread of Hope": {
+"chaos": 18.4,
+"listings": 4813
+},
+"Ulaman's Gaze": {
+"chaos": 2.0,
+"listings": 617
+},
+"Venarius' Astrolabe": {
+"chaos": 36.0,
+"listings": 274
+},
+"Viridi's Veil": {
+"chaos": 9.0,
+"listings": 592
+},
+"Vivid Vulture": {
+"chaos": 18.88,
+"listings": 218
+},
+"Voidforge": {
+"chaos": 1181,
+"listings": 107
+},
+"Whispers of Infinity": {
+"chaos": 196.8,
+"listings": 2579
+},
+"Wild Brambleback": {
+"chaos": 49.0,
+"listings": 341
+},
+"Wild Bristle Matron": {
+"chaos": 198.5,
+"listings": 171
+},
+"Wild Hellion Alpha": {
+"chaos": 130.0,
+"listings": 394
+},
+"Wine of the Prophet": {
+"chaos": 19641,
+"listings": 64
+},
+"Woespike": {
+"chaos": 31.0,
+"listings": 293
+},
+"Wraithlord": {
+"chaos": 17.0,
+"listings": 356
+},
+"Yaomac's Accord": {
+"chaos": 10.5,
+"listings": 197
+},
+"Yoke of Suffering": {
+"chaos": 62.0,
+"listings": 1098
+}
+}
+}
